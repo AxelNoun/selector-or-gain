@@ -1,0 +1,103 @@
+# Data
+
+No dataset is tracked in this repository. This page says where each one comes
+from, how to rebuild what the model uses, and what is still unknown.
+
+## Tract-tracing connectivity
+
+- Source: `Neuron_2021_Database.xlsx`, from <https://core-nets.org>. It holds the
+  retrograde tracing data described in Froudist-Walsh et al. 2021
+  ([doi:10.1016/j.neuron.2021.08.024](https://doi.org/10.1016/j.neuron.2021.08.024))
+  and used by Klatzmann et al. 2025
+  ([doi:10.1016/j.celrep.2025.115372](https://doi.org/10.1016/j.celrep.2025.115372)).
+- SHA-256: `c8e33dd89a2feaf4be38b89843ae5255d585389509dcb5e18f01143af559fc99`
+- How to get it: create an account on core-nets.org, open the download page and
+  take the file associated with the 2021 Neuron article. The link needs a login,
+  so the download cannot be scripted.
+- License: unknown. The public pages show "All rights reserved". After login, the
+  footer reads "Copyright © INSERM 2022", the "Terms and conditions" page holds only
+  placeholder text and the entry for this file states no license (checked on 2026-12-22).
+  Neither the file nor the matrices derived from it are redistributed here.
+
+Content, checked by the script: 50 injections in 40 target areas, 91 source areas,
+4550 rows. V1 has 5 injections, V2 has 3, V4 has 2 and area 10 has 4. The 50 rows
+where source and target are the same area have no count. A further 31 rows have a
+total but no laminar counts. Their sources are all the subiculum (SUB, 18 rows) or
+the piriform cortex (PIR, 13 rows).
+
+### Build
+
+    python data/build_connectivity.py path/to/Neuron_2021_Database.xlsx
+
+This needs numpy, scipy and openpyxl. It writes `data/derived/connectivity.npz`,
+which `selector_or_gain.connectivity.load_connectivity` reads with numpy alone.
+Two runs with the same number of linear algebra threads give the same bytes. The
+hierarchy is a numerical optimum: running with one thread (`OPENBLAS_NUM_THREADS=1`)
+instead of the default changed it by at most 9.5e-7. FLN and SLN did not change.
+
+Rows are targets and columns are sources. Areas follow the order of first injection
+in the workbook, not the hierarchy. FLN is 0 for absent connections and on the
+diagonal, which is not measured. SLN is NaN in both cases, because 0 would mean a
+pure feedback connection.
+
+### Choices, and what the alternatives change
+
+| Quantity | Default | Reason | Alternative |
+| --- | --- | --- | --- |
+| FLN, repeated injections | mean of the FLN of each injection | stated in both articles | `--fln-aggregation pooled` sums the counts first |
+| FLN denominator | all 91 sources | stated in both articles | `--fln-exclude SUB PIR` |
+| SLN, repeated injections | counts summed | not stated; gives each labeled neuron the same weight | `--sln-aggregation mean` |
+| Hierarchy link | probit | stated in the 2021 article | `--hierarchy-link logit` |
+
+The hierarchy is a beta-binomial regression of SLN on the difference in level
+between target and source. It uses each labeled connection of each injection, without
+averaging, except those from SUB and PIR (2619 connections, the number given in the
+2021 article). V1 is fixed at 0 and the highest of the 40 areas is scaled to 1.
+
+Klatzmann et al. rescale FLN as `w = FLN^0.3 / sum(FLN^0.3)` over the 40 areas
+(Eq. 13). Largest absolute changes caused by each alternative, relative to the
+default:
+
+| Alternative | FLN | w | SLN | Hierarchy |
+| --- | --- | --- | --- | --- |
+| `--fln-aggregation pooled` | 0.0080 (TEO to V4) | 0.0042 | | |
+| `--fln-exclude SUB PIR` | 0.0024 (ProM to OPRO) | 2.4e-7 | | |
+| `--sln-aggregation mean` | | | 0.17 | |
+| `--hierarchy-link logit` | | | | 0.034 |
+
+### Comparison with the matrices used by Klatzmann et al.
+
+The authors' code (`ulyssek/atoum` on GitHub, commit `8cff5b8`, no license) includes
+a processed 40-area file. It was read for comparison only and nothing was copied.
+
+| | FLN | w | SLN | Hierarchy |
+| --- | --- | --- | --- | --- |
+| Default: largest absolute difference | 0.0080 | 0.0042 | 6e-17 | 0.034 |
+| Default: Pearson r | 0.99998 | 0.99998 | 1.00000 | 0.99931 |
+| Alternative options: largest absolute difference | 1e-16 | 3e-18 | 6e-17 | 0.0006 |
+
+"Alternative options" means pooled FLN, SUB and PIR excluded, summed SLN counts and
+the logit link. FLN and SLN then match to rounding error, so the archived matrices
+were computed on pooled counts, which differs from the text of the article. The
+logit link also accounts for almost all of the difference in hierarchy. That the
+authors used it is an inference from this match. The defaults follow the articles
+and were not changed to match the file.
+
+## Hierarchy and spine counts
+
+- The hierarchy of the 40 areas is also published on BALSA, study
+  [7qKNZ](https://balsa.wustl.edu/study/7qKNZ), with the D1 receptor data. It was
+  not downloaded or compared, because access requires an account.
+- Spine counts come from the studies of Elston and colleagues. A map of them
+  (`spine_count.func.gii`) is listed on BALSA, study
+  [P2Nql](https://balsa.wustl.edu/study/P2Nql).
+- The data use terms shown on both BALSA studies are CC BY-NC-SA 4.0 (checked on
+  2026-12-22). These terms do not allow commercial use and require derived data to
+  keep the same license, so such files cannot be placed under the BSD-3-Clause
+  license of this repository.
+- `seanfw/dopamine-dist-wm` on GitHub holds the spine counts and the hierarchy for
+  the 40 areas. Its README places "the code in this repository" under GPL-3.0 and
+  does not mention the data. The repository has no license file.
+
+Unknown: the license of the core-nets data, whether matrices derived from them may be
+redistributed, and the license of the spine counts per area outside BALSA.

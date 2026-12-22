@@ -23,8 +23,9 @@ about subjective experience.
 
 ## Status
 
-Nothing is implemented yet. The repository currently contains only its
-packaging, linting and test setup.
+The connectivity matrices of the cortical model can be built from the
+tract-tracing counts; see [data/README.md](data/README.md). No model is
+implemented yet.
 
 ## Reproducing the figures
 
