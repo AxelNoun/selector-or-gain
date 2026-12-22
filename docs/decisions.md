@@ -82,6 +82,70 @@ reference curve. Detection rates at 400 pA:
 
 No trial without a stimulus was a hit, from -5 to 10 pA.
 
+## 8. The switch of model A, and where it comes from (2026-12-22)
+
+Decisions 1 to 7 concern the shared cortex, which comes from Klatzmann et al. The
+mesopontine switch belongs to model A alone and has another source: the reversible
+switch of Phillips and Robinson (2007), as transcribed by Skeldon, Dijk and Derks
+(2014), PLoS ONE 9(8):e103877, which is CC BY 4.0. Equations (5) and (6) and the
+"PR" column of its Table 1 are used as published, with no fitting.
+
+Reason for taking an existing switch rather than writing one: the behaviour model A
+needs is a transition that is abrupt, reversible and shifted by a lesion, and this
+model is the one in which those three are already characterised and quantified. Its
+two saddle-node points, 1.45 and 2.46 mV, are reproduced here to four decimals
+(`tests/test_switch.py`), which also checks that the transcription is faithful.
+
+## 9. The sleep cycle is left out (2026-12-22)
+
+Equation (7), the homeostatic and circadian drive, is not implemented. The drive to
+the inhibitory population is an exogenous input instead.
+
+Reason: that equation produces the twenty-four hour sleep cycle, which this project
+does not model, and it is also how the source article proceeds when locating the
+bifurcations. Leaving it out removes six parameters (chi, mu, nu_vh, nu_vc, omega,
+alpha) rather than carrying them unused. The cost is that nothing here speaks to the
+time of day, so no prediction may be made about circadian effects.
+
+## 10. A lesion reduces one coupling strength (2026-12-22)
+
+A lesion is implemented as a reduction of nu_mv, the projection from the inhibitory
+to the monoaminergic population.
+
+Reason: the system only ever sees the product nu_mv * q_max, so weakening the
+projection and weakening the firing of its source give identical thresholds. This
+was checked numerically and the difference is zero, not merely small
+(`test_the_lesion_only_acts_through_the_product`). One factor therefore suffices, and
+nu_mv is the one the lesion literature names. The consequence is that the model
+cannot distinguish a lesion that removes neurons from one that silences them: any
+prediction must be stated on the product.
+
+## 11. Wake is the branch where the monoaminergic population dominates (2026-12-22)
+
+A state counts as awake when the monoaminergic rate exceeds the inhibitory rate.
+
+Reason, and a correction. A share of q_max would be wrong: the monoaminergic
+potential cannot exceed its drive, 1.3 mV, which lies far below the firing threshold
+of 10 mV, so its rate never approaches the maximum. At the drive it reaches 5.2 s^-1,
+about five percent of q_max. Measured in the middle of the bistable range, at
+D_v = 2 mV, the two branches are (Q_v, Q_m) = (0.35, 4.28) for wake and (5.82, 0.17)
+for sleep. Comparing the two rates separates them by more than a factor of ten on
+either branch and adds no free threshold. An earlier version of this module used half
+of q_max and classified every state as asleep.
+
+## How large a lesion the switch survives
+
+Bistability holds until 94.5% of the projection is removed, located by bisection
+over bounds wide enough to rule out thresholds escaping the search range. The upper
+threshold meanwhile climbs steadily: 300% of its intact value at 80% lesioned, 389%
+at 90%, 433% at 92.75%, and then the switch is gone.
+
+This matters for model A because it separates two observations that must not be
+confused: a lesion can raise the dose a long way while leaving the switch intact,
+and only a near-total lesion abolishes it. Any prediction about a graded lesion
+belongs to the first regime, and only a prediction about loss of consciousness
+belongs to the second.
+
 ## A fragility of the hierarchy fit, found while testing
 
 On synthetic data, the order in which the draws are consumed changes the fit: over
@@ -93,6 +157,27 @@ identical to the last bit across hash seeds.
 The real data are unaffected, since the builder reads them in file order, but the
 optimiser is evidently close to its limits on some inputs. A failure to converge is
 raised rather than silently returned, which is the behaviour to keep.
+
+## Critical slowing down, and what it means for the task
+
+Escape from the wake branch takes 1701 s at 0.0065 mV past the fold, 242 s at
+0.137 mV and 34 s at 1.54 mV, against a membrane time constant of 10 s. This is the
+expected signature of a saddle-node bifurcation, and it has two consequences.
+
+For the code: a sweep has to hold each level long enough, and the error it makes
+otherwise depends on the step as well as on the hold. Held for 1500 s with a step of
+0.02 mV, a sweep lands on 2.48 mV going up and 1.44 mV coming down, which are exactly
+the first levels past D_v^+ and below D_v^-; neither 6000 s per level nor a tenfold
+finer integration step changes that. Held for only 300 s, the same sweep reports
+2.52 mV, too high by 0.04 mV, and with a coarser step of 0.1 mV the error becomes a
+whole level. Bistability is therefore tested directly in the suite, by showing that
+the two states coexist at one drive, which costs seconds rather than minutes; the
+sweep itself is kept as a preparation script.
+
+For the predictions: close to the threshold the model takes minutes to switch, with
+no change in the end state. Any prediction about the duration of induction has to
+state the distance from the threshold, since the duration diverges there while the
+outcome does not.
 
 ## Agreement with the article and with the authors' code
 
