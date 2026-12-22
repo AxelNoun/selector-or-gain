@@ -23,9 +23,9 @@ about subjective experience.
 
 ## Status
 
-The connectivity matrices of the cortical model can be built from the
-tract-tracing counts; see [data/README.md](data/README.md). No model is
-implemented yet.
+The connectivity matrices and the 40-area cortex shared by both models are
+implemented. Equations and parameter sources are in
+[docs/model.md](docs/model.md). The brainstem and the tasks are not implemented.
 
 ## Reproducing the figures
 
@@ -34,7 +34,7 @@ command listed here.
 
 ## Not done yet
 
-- Reproduction of the cortical ignition model (model B).
+- Vigilance current and detection task (model B).
 - Brainstem selector and state switch (model A).
 - Predictions of both models, written before each dataset is opened.
 - Tests on open datasets.
