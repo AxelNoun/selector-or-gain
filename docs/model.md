@@ -4,7 +4,7 @@ Models A and B use the same simulated cortex. It follows the equations of Klatzm
 et al. (2025), Cell Reports 44(3): 115372,
 [doi:10.1016/j.celrep.2025.115372](https://doi.org/10.1016/j.celrep.2025.115372),
 referred to as "the article". Equation numbers are those of the published STAR
-Methods.
+Methods. Choices and deviations are explained in [decisions.md](decisions.md).
 
 ## Structure
 
@@ -84,6 +84,17 @@ Assigning this current to the brainstem is a choice of this project. The article
 never mentions the brainstem. Dehaene and Changeux relate their current to
 cholinergic, noradrenergic and serotoninergic nuclei of the brainstem, basal
 forebrain and hypothalamus.
+
+## Detection task
+
+| Element | Value | Source |
+| --- | --- | --- |
+| Stimulus | 50 ms, on E1 of V1 | article, "Application of external stimuli" |
+| Hit | mean E1 rate in 9/46d above 15 Hz over the last 500 ms | article, temporal generalization |
+| Baseline before onset | 200 ms | chosen here |
+| End of trial | 1000 ms after onset | chosen here |
+| Initial state | noise-free rest state | as in the authors' code |
+| Integration | explicit Euler, 0.5 ms | step from the authors' code |
 
 ## Data
 
