@@ -168,7 +168,11 @@ def test_hierarchy_recovers_known_levels():
     for case in range(200):
         target = list(levels)[case % len(levels)]
         labeled = {}
-        for source in levels.keys() - {target}:
+        # Sorted, not a bare set: iteration order over a set of strings depends on
+        # PYTHONHASHSEED, which changed the order the draws were consumed in. Of the
+        # 120 possible orders, one made the fit diverge and one put the estimate
+        # outside the tolerance, so the test failed about 1.7% of runs.
+        for source in sorted(levels.keys() - {target}):
             mu = ndtr(levels[target] - levels[source])
             p = rng.beta(mu * precision, (1 - mu) * precision)
             supra = int(rng.binomial(1000, p))

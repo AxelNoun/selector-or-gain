@@ -82,6 +82,18 @@ reference curve. Detection rates at 400 pA:
 
 No trial without a stimulus was a hit, from -5 to 10 pA.
 
+## A fragility of the hierarchy fit, found while testing
+
+On synthetic data, the order in which the draws are consumed changes the fit: over
+the 120 possible orders, one failed to converge and one left the estimate outside the
+tolerance, so the test failed about 1.7% of runs. The test now iterates over a sorted
+sequence rather than a set, whose order depends on PYTHONHASHSEED, and the estimate is
+identical to the last bit across hash seeds.
+
+The real data are unaffected, since the builder reads them in file order, but the
+optimiser is evidently close to its limits on some inputs. A failure to converge is
+raised rather than silently returned, which is the behaviour to keep.
+
 ## Agreement with the article and with the authors' code
 
 Implementation. With the parameters, spine rule and connectivity file of the authors'
