@@ -86,8 +86,17 @@ and were not changed to match the file.
 ## Hierarchy and spine counts
 
 - The hierarchy of the 40 areas is also published on BALSA, study
-  [7qKNZ](https://balsa.wustl.edu/study/7qKNZ), with the D1 receptor data. It was
-  not downloaded or compared, because access requires an account.
+  [7qKNZ](https://balsa.wustl.edu/study/7qKNZ), as a surface map (levels plus 1) and
+  a label map. An account and agreement to the terms are required. SHA-256:
+  - `hierarchy_lyon_40_areas.func.gii`:
+    `a04ffe3b2cdb086561530d07309ccc83b423c99e78a75d5ebe3a216f3034c64b`
+  - `subgraph_lyon_40_areas.label.gii`:
+    `a45c7616cdbac1845963ca9538fd13e965f696739aee726c30162f79ddbed75b`
+
+  After subtracting 1, the largest absolute difference from the hierarchy built here
+  is 0.034 with the probit link (r = 0.99931) and 0.0006 with the logit link. The
+  published levels therefore fit a logit link, although the 2021 article states a
+  probit link. These files are used for comparison only.
 - Spine counts come from the studies of Elston and colleagues. A map of them
   (`spine_count.func.gii`) is listed on BALSA, study
   [P2Nql](https://balsa.wustl.edu/study/P2Nql).
