@@ -69,6 +69,22 @@ All values come from Table S1 of the article unless the last column says otherwi
 Table S1 also lists G_0 = 215 pA, g_NMDA = 1000 pA and g_AMPA = 10000 pA. No equation
 of the article uses them, and neither does this implementation.
 
+## Vigilance, the brainstem of model B
+
+`brainstem/vigilance.py` adds one constant current to E1 and E2 of the 30 areas (75%)
+highest in the hierarchy (article, "Description of noise, background and vigilance
+currents"). The article gives no amplitude. Here the amplitude is a free variable,
+zero by default.
+
+In this project, "gain" means this global additive current, shared by all streams. It
+is not a multiplicative change of the rate function. The neuromodulatory current of
+Dehaene and Changeux (2005) is also additive.
+
+Assigning this current to the brainstem is a choice of this project. The article
+never mentions the brainstem. Dehaene and Changeux relate their current to
+cholinergic, noradrenergic and serotoninergic nuclei of the brainstem, basal
+forebrain and hypothalamus.
+
 ## Data
 
 FLN, SLN and the hierarchy come from `data/build_connectivity.py`. Spine counts are
