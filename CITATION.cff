@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "selector-or-gain"
+abstract: >-
+  Computational comparison of two functional roles for the brainstem in conscious
+  access: stream selector or global gain.
+authors:
+  - family-names: Coiffard-Donaty
+    given-names: Axel
+    alias: AxelNoun
+version: 0.1.0.dev0
+license: BSD-3-Clause

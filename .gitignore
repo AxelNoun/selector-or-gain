@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+
+# Third-party code cloned for output comparison, never redistributed.
+external/
+
+# Datasets and files derived from them; only scripts and checksums are tracked.
+data/raw/
+data/derived/
+
+results/
