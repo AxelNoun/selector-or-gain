@@ -146,6 +146,85 @@ and only a near-total lesion abolishes it. Any prediction about a graded lesion
 belongs to the first regime, and only a prediction about loss of consciousness
 belongs to the second.
 
+## 12. The marking is additive and selective (2026-12-22)
+
+Model A acts on the cortex by adding a current to one of the two selective
+populations. It is the same kind of current model B sends, and the same equation:
+only its distribution differs.
+
+Reason: the cortex of Klatzmann et al. takes an external current per population, an
+additive term is the weakest assumption that gives the brainstem a say in which stream
+ignites, and it is the form model B's current already takes, so a comparison of the two
+models is a comparison of distributions and not of two different ways of acting on the
+cortex.
+
+A correction, since this entry first said something else. It claimed that the
+alternative, a multiplicative gain on one stream, would additionally change the slope
+of the detection curve and so mix selection with gain. That was an inference, and it is
+wrong. Tested in `additif_contre_multiplicatif.py`: with the factor calibrated against
+50 pA of additive marking, 1.125, the two detection curves agree to within 5 percentage
+points over 200 to 350 pA, which is less than the binomial standard error of 6.5 points
+at sixty trials. The two forms are indistinguishable by this measure.
+
+The decision therefore rests on parsimony and on comparability, not on a measured
+difference. Two consequences follow: the project cannot tell the two forms apart by a
+detection curve, and no prediction may be made to rest on that distinction. What model
+A cannot speak to either way is a change of gain: it addresses selection only.
+
+## 13. The two models reach the same areas, with the same amplitude per population (2026-12-22)
+
+`selection_current` takes its target areas from `vigilance_current`, so A and B act on
+exactly the same areas by construction, and the amplitude is per population rather
+than a budget to be shared.
+
+Reason: a comparison has to isolate the one thing that differs. Equalising the total
+current instead would hand the marked population twice what it receives under B, and
+the difference measured would be one of dose. This was checked before any of this was
+written: at equal totals, the marked population gains between 2.1 and 20.0 Hz, and the
+difference survives at equal amplitude per population, so the effect is not a dose
+effect. The preparation scripts hold the measurement.
+
+## 14. No switch, no marking (2026-12-22)
+
+`gated_by_switch` passes the marking only on trials whose brainstem sits on the wake
+branch. On the sleep branch nothing is emitted.
+
+Reason: this is the claim of model A that is worth testing, namely that the brainstem
+does not merely raise or lower cortical excitability but decides whether there is any
+selected content at all. The whole chain is tested end to end: at a dose inside the
+bistable range the marked stream settles near 30 Hz while the other stays at zero; half
+a millivolt past the fold the switch flips, the marking vanishes and both populations
+sit at 0.03 Hz with no selectivity at all.
+
+## 15. The usable amplitude, and why an ignition can be an artefact (2026-12-22)
+
+Above a certain amplitude the marking ignites the cortex with no stimulus at all, and an
+ignition that owes nothing to the stimulus is not a detection. Measured over 60 trials
+with an ambiguous 250 pA stimulus, in `fenetre_amplitude.py`:
+
+| Amplitude (pA) | A, no stimulus | A, with stimulus | B, no stimulus | B, with stimulus | B, first population wins |
+| --- | --- | --- | --- | --- | --- |
+| 40 | 0% | 5% | 0% | 0% | 43% |
+| 50 | 0% | 47% | 0% | 2% | 45% |
+| 55 | 0% | 88% | 0% | 13% | 42% |
+| 60 | 0% | 92% | 0% | 35% | 43% |
+| 70 | 100% | 100% | 0% | 52% | 48% |
+| 85 | 100% | 100% | 0% | 50% | 48% |
+| 100 | 100% | 100% | 77% | 93% | 55% |
+
+Model A ignites unaided somewhere between 60 and 70 pA, model B somewhere between 85
+and 100 pA. Concentrating the current on one population therefore lowers the threshold
+for spontaneous ignition, which is consistent with the shared inhibition being less
+recruited; the cortex alone needs 130 to 140 pA on both populations.
+
+Two consequences. The tests use 60 pA, where neither model ignites by itself and A's
+detection is robust across seeds, and they check the no-stimulus condition every time.
+And the two models cannot be compared at one amplitude only: at 60 pA, A detects on 92%
+of trials against 35% for B, which mixes selection with sensitivity. The comparison that
+means something puts each model at its own operating point, A at 50 pA with 47% and B at
+70 pA with 52%; there A selects the marked stream on every trial while B's winner is a
+coin toss, 42 to 55% across the whole range.
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
@@ -158,6 +237,15 @@ says to call `repeat` on the result, which is what gives each trial its own nois
 `test_rest_refuses_a_per_trial_current` and `test_repeat_gives_each_trial_its_own_noise`
 hold the line. The repository itself was never affected, since `simulate` and the
 figure script already called `rest` on one trial and repeated afterwards.
+
+## Starting state matters inside the bistable range
+
+A simulation that begins at rest lands on the sleep branch anywhere inside the
+bistable range, because there the initial state decides the branch, not the drive. The
+protocol therefore starts from the wake branch and then applies the dose, which is also
+what an induction does. A first version of the end-to-end check started at rest and
+reported an anaesthetised animal at every dose, including doses well below threshold.
+Any future task that sweeps the dose has to carry the state forward in the same way.
 
 ## A fragility of the hierarchy fit, found while testing
 
