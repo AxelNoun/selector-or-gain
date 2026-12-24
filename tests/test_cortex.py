@@ -173,3 +173,26 @@ def test_invalid_inputs_are_rejected():
         rescale_spine_count([3, 3])
     with pytest.raises(ValueError, match="finite"):
         rescale_spine_count([3, np.nan])
+
+
+def test_rest_refuses_a_per_trial_current():
+    """Otherwise the noise would stay common and every trial would be identical.
+
+    The rates broadcast silently to the per-trial shape while the noise kept the
+    shape of a single trial, so a sweep over several trials returned the same
+    trial several times, with no variability at all.
+    """
+    cortex = Cortex(AREAS, FLN, SLN, CHI)
+    one_trial = np.zeros((2, 1, len(AREAS)))
+    assert cortex.rest(one_trial, duration=0.01).r_e.shape == (2, 1, len(AREAS))
+    assert cortex.rest(0.0, duration=0.01).r_e.shape == (2, 1, len(AREAS))
+    with pytest.raises(ValueError, match="single trial"):
+        cortex.rest(np.zeros((2, 4, len(AREAS))), duration=0.01)
+
+
+def test_repeat_gives_each_trial_its_own_noise():
+    cortex = Cortex(AREAS, FLN, SLN, CHI)
+    state = cortex.rest(0.0, duration=0.01).repeat(5)
+    assert state.noise_e.shape == (2, 5, len(AREAS))
+    stepped = cortex.step(state, 0.0, 0.0005, np.random.default_rng(0))
+    assert not np.allclose(stepped.noise_e[:, 0], stepped.noise_e[:, -1])

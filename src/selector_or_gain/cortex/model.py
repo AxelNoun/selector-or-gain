@@ -220,7 +220,18 @@ class Cortex:
     def rest(
         self, constant_e: np.ndarray | float = 0.0, duration: float = 5.0, dt=0.0005
     ) -> State:
-        """Noise-free state reached from zero activity under a constant input."""
+        """Noise-free state reached from zero activity under a constant input.
+
+        `constant_e` must describe a single trial. A per-trial current would be
+        broadcast into the rates while the noise stayed common to every trial, so
+        the trials would then evolve identically: call `repeat` on the result
+        instead, which is what gives each trial its own noise.
+        """
+        shape = np.shape(constant_e)
+        if len(shape) >= 2 and shape[-2] != 1:
+            raise ValueError(
+                "constant_e must hold a single trial; call repeat on the result"
+            )
         external = np.zeros((2, 1, len(self.areas))) + constant_e
         state = State.zeros(1, len(self.areas))
         for _ in range(round(duration / dt)):

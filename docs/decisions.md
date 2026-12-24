@@ -146,6 +146,19 @@ and only a near-total lesion abolishes it. Any prediction about a graded lesion
 belongs to the first regime, and only a prediction about loss of consciousness
 belongs to the second.
 
+## The noise trap, and the guard now in place
+
+A measurement made earlier in the same session was wrong and had to be redone.
+`Cortex.rest` builds its state for a single trial. Passing it a current already
+repeated over trials broadcast the rates into the per-trial shape while the noise kept
+the shape of one trial, so every trial then evolved identically: sixty trials were one
+trial sixty times, probabilities came out as 0% or 100% by construction, and detection
+appeared not to be monotone in amplitude. `rest` now raises on a per-trial current and
+says to call `repeat` on the result, which is what gives each trial its own noise;
+`test_rest_refuses_a_per_trial_current` and `test_repeat_gives_each_trial_its_own_noise`
+hold the line. The repository itself was never affected, since `simulate` and the
+figure script already called `rest` on one trial and repeated afterwards.
+
 ## A fragility of the hierarchy fit, found while testing
 
 On synthetic data, the order in which the draws are consumed changes the fit: over
