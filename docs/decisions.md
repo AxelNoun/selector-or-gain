@@ -225,6 +225,321 @@ means something puts each model at its own operating point, A at 50 pA with 47% 
 70 pA with 52%; there A selects the marked stream on every trial while B's winner is a
 coin toss, 42 to 55% across the whole range.
 
+## 16. The selector is reciprocal inhibition of inhibition (2026-12-26)
+
+Model A needs a circuit that says which stream is selected. Three published
+pieces are assembled, and the assembly is itself a decision to defend:
+Humphries, Gurney and Prescott (2007) give the anatomy of the reticular
+formation but select actions rather than stimuli, Mysore and Knudsen (2012) give
+the computation, and equation 22 of Klatzmann et al. gives the transfer
+function, which rule 1 requires to be the same in both models.
+
+The implemented form is the minimal one: inhibitory units that inhibit one
+another, with a single reciprocal strength `r`, and no recurrent excitation.
+Mysore and Knudsen's full circuit has eight parameters whose values sit in a
+supplementary table this project has not been able to open, so adopting it would
+mean importing seven numbers we do not have.
+
+`r` is the one free parameter of the selector, and it buys exactly one property:
+the boundary follows the strength of the reference stream. With `r = 0` the
+displacement ratio is exactly zero, the frozen boundary their paper reports as
+the failure of a feedforward circuit, where they measure 0.03. The value 26.5 is
+the smallest that meets both of their published targets at once, rounded up from
+a measured 26.4438: a displacement ratio of at least 0.9, reached at 0.9564, and
+a fall from 90% to 10% confined to a fifth of the range swept, reached at
+0.1999. The range, 400 to 800 pA, and the reference, 500 pA, are conventions of
+this project; their experiment is in degrees per second of looming speed, so the
+number does not transfer as it stands.
+
+## 16b. The divisive coefficient is not a free scale, and the budget is open
+
+The preparation report expected the divisive coefficient `lambda` to be fixable
+from Wong and Wang, which would have kept it out of the budget. That cannot be
+done: their J_N,12 = 0.0264 nA multiplies a dimensionless synaptic variable in a
+subtractive term, and a divisive term takes a dimensionless coefficient.
+
+It was then tempting to call it a scale convention absorbed by `r`. **Measurement
+says otherwise.** Holding the reference at 500 pA over a sweep from 400 to 800
+pA, and asking for the two published targets at once:
+
+| lambda | smallest r meeting both targets | fall, as a share of the range |
+| --- | --- | --- |
+| 0.25 | none up to 400 | 0.33 at best |
+| 1.0 | 26.5 | 0.1999 |
+| 4.0 | 35.1 | 0.1617 |
+
+So `lambda` decides whether the circuit can be switch-like at all, and `r`
+cannot compensate for it. It is a second quantity that constrains the selector.
+It is fixed at 1 here, which lies inside the published range d_in in [0, 3] of
+Mysore and Knudsen (2012) but is not a value read from their work, their own
+coefficients being fitted within those bounds.
+
+**Consequence for the parameter count, left for the author to settle.** Counting
+`lambda` as free puts model A at four free parameters, beta, h_tag, r and
+lambda, against two for model B, rather than the three against two the
+preparation report projected. The honest way out is the one that report already
+proposed: give B the third parameter it wants anyway, a multiplicative factor on
+the GABA_A conductance, rather than crippling A. What must not happen is
+announcing an equality that the code does not hold. `predictions/parameter-budget.md`
+is to carry the real figure, and the test proposed there should count what the
+code marks as free rather than what this file claims.
+
+## 17. The selector is graded, not a winner-take-all (2026-12-26)
+
+Mysore and Knudsen are explicit that switch-like responses in the optic tectum
+do not drive the loser to zero: its response keeps scaling with its own absolute
+strength. The marking therefore accepts graded weights, `marking_current`, and
+the hard winner-take-all `selection_current` is kept only as its limit, because
+the sensitivity analysis of decision 15 was run with it.
+
+**This bounds what the comparison between A and B can show, and corrects the
+conclusion of the earlier divergence test.** That test imposed a winner from
+outside the model. With the selector in place, two exactly equivalent streams
+split the marking evenly, so A's current is flat across populations, which is the
+shape of B's. Checked numerically: A with weights 0.5 and amplitude 2*beta
+equals B at beta, to a maximum difference of 0.0 over all 40 areas. Since beta is
+a free parameter of both models, nothing measurable separates them at a perfectly
+ambiguous stimulus. The winning population receives from 50% of beta, at equal
+strengths, to 99% at a 200 pA difference.
+
+A discriminating test therefore needs streams of *unequal* strength, and the
+observable is not "A separates the streams and B does not" but "the asymmetry of
+the marking follows the imbalance between the streams in a way a common drive
+cannot produce". `predictions/test-1-*.md` has to be written on that basis.
+
+## 18. The brainstem reads the cortical current, and reads it at its strongest
+
+The selector needs a strength per stream. It reads the excitatory current of the
+cortex, equation 16, in pA, which is the unit equation 22 takes, so there is no
+conversion and no parameter: reading rates would have cost a gain and an offset,
+both free. It reads over the areas below the hierarchy threshold the marking
+already uses, so the brainstem reads low and marks high, and the two masks
+partition the forty areas exactly, ten against thirty.
+
+**The readout is the maximum over those areas, and that was decided after seeing
+a measurement.** The first version took their mean. Measured that way model A has
+nothing left to do, for a reason that is worth stating on its own: the two
+selective populations of each area share an inhibitory population, and that is
+enough for the cortex to resolve the competition by itself. At 140 pA carried on
+both streams with a 1 pA difference, the cortical current comes out with a 357 pA
+difference. Below 140 pA the averaged current stays under the 400 pA threshold of
+equation 22 and the selector is mute. Both change at the same stimulus, because
+it is the same cortical transition, so averaging leaves no regime in which the
+brainstem decides anything the cortex has not already decided.
+
+The maximum opens that regime, and the justification for it predates the
+measurement: in the circuit the selector is taken from, each tectal neuron
+answers for its own receptive field, not for a mean over the cortex, so a
+stream's strength is that of its strongest representation. Averaging dilutes a
+localised stimulus among areas that carry none, which is what was seen, V1 at
+858 pA coming out as 445 pA over ten areas. Both readouts stay available, because
+the comparison between them is itself a result.
+
+## 19. Where model A says something model B cannot (2026-12-27)
+
+With the maximum readout there is a window, and it is narrow. The selector
+becomes active from 120 pA, where the cortex does not resolve anything until
+140 pA. Between the two the brainstem decides first. Measured at 130 pA on both
+streams with a 1 pA difference: the two populations stay 18 pA apart, so the
+cortex has resolved nothing, and the marking nonetheless comes out with 33.6 pA
+of asymmetry, against 0.000 for model B, computed rather than assumed. At 135 pA,
+25.6 pA; at 120 pA, 55.3 pA. Above 140 pA the asymmetry saturates at 60 pA, but
+there the cortex has already chosen and the brainstem only copies it.
+
+So the discriminating observable is **the amplification of a small asymmetry near
+the perceptual threshold**, not selectivity under a frankly ambiguous stimulus,
+which distinguishes nothing. `predictions/test-1-*.md` is to be written on that
+window, with the intensity range stated, and the earlier divergence report
+carries an addendum saying the same.
+
+This is also the sharpest statement of what could falsify model A: if a measured
+brainstem signal carries no content information in that window, A is wrong there,
+and outside the window no measurement can tell the two models apart.
+
+## 20. Closed loop, noise, and what survives of the window (2026-12-27)
+
+Decision 19 was measured without noise and with the loop open. Both limits are
+now lifted. `brainstem/loop.py` recomputes the marking from the cortical current
+at every integration step, with one rule that adds no parameter: nothing is sent
+on a trial whose strongest stream is below the rheobase of equation 22, b / a,
+since the selector's weights are normalised and would otherwise send the full
+marking to a cortex at rest.
+
+One hundred trials per cell, seed 20261227, the same noise draw for the three
+conditions, a sustained stimulus on V1 carried by both streams with a small
+supplement on the second, read in area 9/46d over the last 300 ms. Share of
+trials in which the stronger stream ends above the other, with 95% Wilson
+intervals:
+
+| Both streams | Supplement | Cortex alone | Model B | Model A |
+| --- | --- | --- | --- | --- |
+| 120 pA | 1 pA | 0.61 [0.51, 0.70] | 0.61 [0.51, 0.70] | 1.00 [0.96, 1.00] |
+| 130 pA | 1 pA | 0.81 [0.72, 0.88] | 0.79 [0.70, 0.86] | 1.00 [0.96, 1.00] |
+| 135 pA | 1 pA | 0.95 [0.89, 0.98] | 0.90 [0.83, 0.95] | 1.00 [0.96, 1.00] |
+| 120 pA | 5 pA | 0.91 | 0.88 [0.80, 0.93] | 1.00 [0.96, 1.00] |
+
+With no supplement the three sit at chance, 0.51 to 0.56. From a 5 pA supplement
+at 130 pA upwards, and at 20 pA everywhere, all three are at 1.00. So the window
+survives the noise, and it is where decision 19 put it: a small asymmetry near
+threshold. Model B is indistinguishable from the cortex alone throughout, which
+is what a stream-blind drive should give.
+
+**Two limits on this result, to be carried into the predictions.** First, what
+model A changes is *which* stream dominates, far more than *whether* the cortex
+ignites: at 130 pA with 1 pA the share of trials above the 15 Hz detection
+threshold is 0.07, 0.06 and 0.09 for the three conditions, and at 120 pA it is
+zero for all, the dominance being read on rates below 0.2 Hz. A test on
+detection rates would therefore miss the difference; a test on the decoded
+content of sub-threshold activity would not. Second, at 135 pA the intervals of
+A and B almost touch, so the usable window is closer to 120 to 130 pA. The
+intervals describe one seed and one amplitude, 60 pA, and nothing here was
+corrected for the twelve cells looked at.
+
+## 21. Model B's third parameter (2026-12-27)
+
+`vigilance_gaba` scales the two GABA_A conductances of the cortex by one factor.
+It is stream-blind, so it stays inside the definition of B, and a factor of one
+returns the shared cortex unchanged. It brings B to three free parameters against
+five for A; no value has been fitted, and none of the comparisons above use it.
+
+## 22. The window holds across seeds and amplitudes (2026-12-27)
+
+Decision 20 rested on one seed and one amplitude. Repeated on five seeds of 100
+trials at 60 pA, and on one seed at 30 and at 45 pA. Share of trials in which
+the stronger stream dominates, mean of the five seeds, with the range in
+brackets:
+
+| Both streams | Supplement | Cortex alone | Model B | Model A |
+| --- | --- | --- | --- | --- |
+| 120 pA | 1 pA | 0.556 [0.50, 0.61] | 0.580 [0.54, 0.61] | 1.000 [1.00, 1.00] |
+| 130 pA | 1 pA | 0.796 [0.70, 0.85] | 0.768 [0.69, 0.83] | 1.000 [1.00, 1.00] |
+| 135 pA | 1 pA | 0.924 [0.88, 0.95] | 0.888 [0.87, 0.90] | 0.996 [0.98, 1.00] |
+
+At 30 and 45 pA model A gives 1.00 in the three cells. Ignition barely moves:
+at 130 pA + 1 pA, 0.068, 0.048 and 0.082 of trials for the three conditions.
+One caution on reading this: under A the dominance is read in a marked area at
+rates below 1 Hz, so it partly reflects the marking itself. It is what the model
+claims, not an independent confirmation.
+
+## 23. Pain reaches the selector directly (2026-12-27)
+
+`model_a_current` takes a `direct` current added to the strength the brainstem
+reads and never to the cortex. A stream can then be selected and marked while
+the sensory cortex carries nothing for it; below the rheobase once added to the
+resting current, nothing is sent. Model B has no counterpart, which makes this
+the one place where the models differ by their input graph. Its amplitude is a
+free parameter that only test 5 uses, and it is not counted in the budget until
+that test is written.
+
+## 24. What the GABA_A factor does, and the two derived orders (2026-12-27)
+
+Measured without noise: ignition at 150 and 250 pA survives a factor of 1.1 and
+is gone at 1.2, while the resting rate in area 9/46d falls monotonically from
+0.046 Hz at 0.8 to 0.007 Hz at 1.5. Under model B a lesion of the brainstem
+lowers the factor needed to abolish ignition, from 1.465 intact to 1.148 with
+the vigilance current removed, 78.4%; model A's switch predicts the opposite
+sign. And in closed loop the detected-versus-missed separation appears in the
+selector 40 to 90 ms before area 9/46d over four seeds, and 10 to 30 ms before
+V1, a lead too close to the 5 ms sampling to rely on. Both are written up as
+drafts in `predictions/`.
+
+## 25. The two visual tasks are not interchangeable for test 1 (2026-12-27)
+
+Read in the method sections, with no dataset opened. The IBL task shows one
+stimulus per trial, left or right, at 100, 25, 12.5, 6.25 or 0% contrast. The
+task of Steinmetz et al. 2019 shows stimuli on either side, on both or on
+neither, and rewards the higher contrast. Only the second has two competing
+streams, so the two-stream form of test 1 can only be run on Steinmetz; IBL
+serves test 2 and a single-stimulus form of test 1.
+
+Each side of the Steinmetz task takes 0, 25, 50 or 100% contrast (axes of its
+Figure 1c and pedestals of its Extended Data Figure 1), so two competing stimuli
+differ by 25 points at least.
+
+The model's detection curve for a single stream, cortex alone, five seeds of 100
+trials (20261227 and 1 to 4):
+
+| Current | Ignited trials, mean of 5 seeds | Range |
+| --- | --- | --- |
+| 110 pA | 0.000 | 0.00 to 0.00 |
+| 115 pA | 0.022 | 0.00 to 0.05 |
+| 118 pA | 0.116 | 0.10 to 0.13 |
+| 122 pA | 0.466 | 0.43 to 0.49 |
+| 125 pA | 0.782 | 0.76 to 0.82 |
+| 128 pA | 0.940 | 0.92 to 0.97 |
+| 130 pA | 0.982 | 0.95 to 1.00 |
+
+A second stream of equal strength removes
+almost all of it: 0.016 of trials ignite at 130 pA on both streams (decision 22).
+No contrast-to-current map is chosen here. It needs an offset and a gain, and it
+is the author's decision how to fit them.
+
+One tension is recorded now rather than after the data: mice turn the wrong way
+on 20.0% of trials with competing stimuli of similar contrast, the cortex alone
+lets the weaker stream dominate on 20.4% of trials at 130 pA + 1 pA, and model A
+on none.
+
+## 26. An affine contrast-to-current map, fitted on Steinmetz (2026-12-27)
+
+Chosen by the author: contrast c on a side gives base + gain x c on that stream,
+fitted on the misses published by Steinmetz et al. 2019 and on nothing else.
+Three assumptions are made to do it. The 10.1% of misses on a single
+high-contrast stimulus are disengagement, which the model does not have. High
+means 100% and low means 25%. A miss is a trial in which neither stream ignites.
+The 29.8% of misses on a single low-contrast stimulus then ask for 0.781 of
+detected trials at (25%, 0%).
+
+Two published points do not fix three unknowns, so the base stays free and the
+gain follows from it. Cortex alone, one seed, 100 trials per point:
+
+| Base | Gain | 25 points of contrast | Detected trials at zero contrast |
+| --- | --- | --- | --- |
+| 0 pA | 5.011 pA per point | 125.3 pA | 0.00 |
+| 115 pA | 0.569 | 14.2 pA | 0.00 |
+| 125 pA | 0.294 | 7.3 pA | 0.00 |
+| 130 pA | 0.194 | 4.9 pA | 0.01 |
+| 135 pA | 0.114 | 2.8 pA | 0.12 |
+| 140 pA | 0.053 | 1.3 pA | 0.51 |
+
+The false-alarm rate of the mice would fix the base. It is not given as a
+number in the text of the article, and its Extended Data Figure 1, at the 800 by
+1078 pixels served by the open-access copy, carries no axis ticks on the panels
+concerned, so it was not read off the figure.
+
+What the map shows, for bases 0, 125, 130 and 135 pA and the pairs 0/25, 25/50
+and 50/100: the stronger stream dominates on 1.00 of trials for the cortex
+alone, for model B and for model A, in all twelve cases. Repeated on two more
+seeds for each of the four bases, the lowest value over the three seeds is 0.99,
+for model B at 0/25 with bases of 0, 125 and 135 pA. Two things follow.
+
+1. On the unequal pairs of this task the two models make the same prediction
+   about which stream dominates. The window of decision 22 is not sampled by a
+   25-point step under any of these maps.
+2. The third published figure, 20.0% of wrong turns for stimuli of similar
+   contrast, is reproduced by none of the three: all give 0%. The model, with or
+   without a brainstem, is more accurate than the animals.
+
+The models still differ on equal contrasts, in how often the cortex ignites and
+not in which stream wins: at 50/50 with a base of 130 pA, 0.50 of trials for the
+cortex alone, 0.41 for B and 0.63 for A; over three seeds, 0.39 to 0.50, 0.37
+to 0.41 and 0.52 to 0.63. The order B, cortex, A holds on every seed for the
+bases of 130 and 135 pA at 25/25 and 50/50, but the size moves with the base, so
+it is a lead and not a prediction.
+
+## 27. Test 1 takes the single-stimulus form (2026-12-27)
+
+Chosen by the author after decision 26 showed that the two-stream form does not
+separate the models on the published tasks. The choice follows simulations and
+precedes any data. In closed loop, over three seeds of 100 trials, the selector
+of model A carries the side of a single stimulus on 1.00 of trials, detected or
+missed, from 118 to 250 pA, and the marking it sends back grows from 34 to 60
+pA. Model B carries no side by construction.
+
+The form is weaker than the one it replaces. In the model the side is carried
+by V1 and by area 9/46d on every trial as well, so a positive result shows that
+the brainstem signal is not a common level, not that the brainstem selects.
+Visual structures of the midbrain are excluded from the test for that reason.
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
