@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from selector_or_gain.brainstem.selection import (
+    cortex_under_switch,
     gated_by_switch,
     marking_current,
     selection_current,
@@ -14,6 +15,7 @@ from selector_or_gain.brainstem.vigilance import vigilance_current
 from selector_or_gain.connectivity import load_connectivity
 from selector_or_gain.cortex import Cortex
 from selector_or_gain.cortex.model import rescale_spine_count
+from selector_or_gain.cortex.parameters import Parameters
 from selector_or_gain.cortex.spines import load_spine_counts
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -276,3 +278,17 @@ def test_a_graded_selector_collapses_onto_model_b_for_equal_streams() -> None:
     graded = marking_current(hierarchy, 2.0 * amplitude, np.array([0.5, 0.5]))
     vigilance = np.repeat(vigilance_current(hierarchy, amplitude)[None, :], 2, axis=0)
     assert np.max(np.abs(graded - vigilance)) == 0.0
+
+
+def test_variant_a_prime_touches_the_cortex_only_on_the_sleep_branch() -> None:
+    shared = Parameters()
+    assert cortex_under_switch(shared, True, 1.5) is shared
+    asleep = cortex_under_switch(shared, False, 1.5)
+    assert asleep.g_ei_gaba == pytest.approx(1.5 * shared.g_ei_gaba)
+    assert asleep.g_ii_gaba == pytest.approx(1.5 * shared.g_ii_gaba)
+    # A factor of one makes the variant collapse onto model A as specified.
+    assert cortex_under_switch(shared, False, 1.0) == shared
+    with pytest.raises(ValueError, match="single boolean"):
+        cortex_under_switch(shared, np.array([True, False]), 1.5)
+    with pytest.raises(ValueError, match="finite and non-negative"):
+        cortex_under_switch(shared, False, -1.0)

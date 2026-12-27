@@ -14,9 +14,19 @@ from __future__ import annotations
 
 import numpy as np
 
-from selector_or_gain.brainstem.vigilance import ASSOCIATIVE_FRACTION, vigilance_current
+from selector_or_gain.brainstem.vigilance import (
+    ASSOCIATIVE_FRACTION,
+    vigilance_current,
+    vigilance_gaba,
+)
+from selector_or_gain.cortex.parameters import Parameters
 
-__all__ = ["gated_by_switch", "marking_current", "selection_current"]
+__all__ = [
+    "cortex_under_switch",
+    "gated_by_switch",
+    "marking_current",
+    "selection_current",
+]
 
 
 def marking_current(
@@ -91,3 +101,24 @@ def gated_by_switch(current: np.ndarray, awake: np.ndarray | bool) -> np.ndarray
     if awake.ndim != 1:
         raise ValueError("awake must hold one entry per trial")
     return current[:, None, :] * awake[None, :, None]
+
+
+def cortex_under_switch(
+    parameters: Parameters, awake: bool, factor: float
+) -> Parameters:
+    """Cortical parameters of variant A-prime: the sleep branch inhibits the cortex.
+
+    Model A as specified lets the switch gate the marking and nothing else. That
+    was found, after simulation and before any data, not to silence the cortex
+    (decision 28). This variant is declared post hoc and kept apart from the
+    model as specified: on the sleep branch of the switch the GABA_A conductances
+    of the cortex are scaled by `factor`, on the wake branch the shared cortex is
+    returned untouched. The anaesthetic still acts on the switch alone; the
+    cortical change is a consequence of the switch, which is the claim of Devor
+    and Baron, and it reuses the operation model B already has so that no second
+    mechanism is introduced. `factor` is a sixth free parameter, counted in
+    `selector_or_gain.budget.VARIANT_A_PRIME`.
+    """
+    if not isinstance(awake, (bool, np.bool_)):
+        raise ValueError("awake must be a single boolean: one cortex, one state")
+    return parameters if awake else vigilance_gaba(parameters, factor)

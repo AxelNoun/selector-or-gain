@@ -53,6 +53,19 @@ the model.
    counts is a precaution taken on top of it, not the condition of a valid
    comparison. The preprint must say it in those terms.
 
+## A declared variant, counted apart
+
+Simulations run before any data showed that model A as specified does not
+silence the cortex when its switch turns off (decision 28 of
+`docs/decisions.md`). Model A is left as specified and remains the model of
+record. A variant is declared next to it, after the fact and labelled as such:
+on the sleep branch of the switch the GABA_A conductances of the cortex are
+scaled by one factor, `cortex_under_switch`.
+
+**Variant A-prime carries six free parameters**: the five of model A and that
+factor. It is not in the table above, and every result will be reported for
+model A first and for the variant second.
+
 ## What would change this document
 
 Opening the supplementary table of Mysore and Knudsen (2012) would let the

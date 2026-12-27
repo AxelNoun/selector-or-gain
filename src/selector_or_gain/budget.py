@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-__all__ = ["FREE", "Parameter", "count_free"]
+__all__ = ["FREE", "VARIANT_A_PRIME", "Parameter", "count_free"]
 
 
 @dataclass(frozen=True)
@@ -78,6 +78,19 @@ FREE: tuple[Parameter, ...] = (
         "maximum rather than mean over the sensory areas; a discrete choice, "
         "counted because it decides whether model A has a window at all, and "
         "made after seeing a measurement, which docs/decisions.md states",
+    ),
+)
+
+
+#: What variant A-prime adds to model A. Kept out of FREE on purpose: the variant
+#: was declared after simulations showed that model A as specified does not
+#: silence the cortex, and the comparison of record is A against B.
+VARIANT_A_PRIME: tuple[Parameter, ...] = (
+    Parameter(
+        "switch GABA factor",
+        ("A",),
+        "factor on the GABA_A conductances of the cortex while the switch sits "
+        "on its sleep branch, `cortex_under_switch`; no value is fitted",
     ),
 )
 

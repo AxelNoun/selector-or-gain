@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from selector_or_gain.budget import FREE, count_free
+from selector_or_gain.budget import FREE, VARIANT_A_PRIME, count_free
 
 DOCUMENT = Path(__file__).resolve().parents[1] / "predictions/parameter-budget.md"
 
@@ -43,3 +43,12 @@ def test_the_document_states_the_counts_the_code_holds() -> None:
 def test_limits() -> None:
     with pytest.raises(ValueError, match="model must be A or B"):
         count_free("C")
+
+
+def test_the_variant_is_counted_apart_and_stated() -> None:
+    """Variant A-prime adds one parameter and never enters the count of record."""
+    assert len(VARIANT_A_PRIME) == 1
+    assert not set(VARIANT_A_PRIME) & set(FREE)
+    text = DOCUMENT.read_text(encoding="utf-8")
+    assert "Variant A-prime carries six" in text
+    assert count_free("A") + len(VARIANT_A_PRIME) == 6
