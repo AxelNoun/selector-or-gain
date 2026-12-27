@@ -16,7 +16,38 @@ import numpy as np
 
 from selector_or_gain.brainstem.vigilance import ASSOCIATIVE_FRACTION, vigilance_current
 
-__all__ = ["gated_by_switch", "selection_current"]
+__all__ = ["gated_by_switch", "marking_current", "selection_current"]
+
+
+def marking_current(
+    hierarchy: np.ndarray,
+    amplitude: float,
+    weights: np.ndarray,
+    *,
+    fraction: float = ASSOCIATIVE_FRACTION,
+) -> np.ndarray:
+    """Additive current (pA) of shape (populations, areas), split by `weights`.
+
+    `weights` is what the selector returns: one weight per population, summing
+    to one. The current on population k is `amplitude * weights[k]` over the
+    target areas, so `amplitude` keeps being the per-population amplitude of
+    decision 13 and the comparison with model B is unchanged.
+
+    Graded weights, not a single winner, are what Mysore and Knudsen (2012)
+    report for the circuit this selector follows: the losing stream keeps a
+    response that scales with its own strength. `selection_current` below is the
+    hard winner-take-all limit of this, kept because it is the simplest case to
+    reason about and because the sensitivity analysis was run with it.
+    """
+    weights = np.atleast_1d(np.asarray(weights, dtype=float))
+    if weights.ndim != 1:
+        raise ValueError("weights must hold one entry per population")
+    if weights.size < 1:
+        raise ValueError("there must be at least one population")
+    if np.any(weights < 0.0):
+        raise ValueError("weights cannot be negative")
+    mask = vigilance_current(hierarchy, 1.0, fraction=fraction)
+    return amplitude * weights[:, None] * mask[None, :]
 
 
 def selection_current(
@@ -41,10 +72,9 @@ def selection_current(
         raise ValueError("populations must be at least one")
     if not 0 <= selected < populations:
         raise ValueError("selected must name one of the populations")
-    mask = vigilance_current(hierarchy, 1.0, fraction=fraction)
-    current = np.zeros((populations, mask.size))
-    current[selected] = amplitude * mask
-    return current
+    weights = np.zeros(populations)
+    weights[selected] = 1.0
+    return marking_current(hierarchy, amplitude, weights, fraction=fraction)
 
 
 def gated_by_switch(current: np.ndarray, awake: np.ndarray | bool) -> np.ndarray:

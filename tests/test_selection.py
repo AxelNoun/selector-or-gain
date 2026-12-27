@@ -3,7 +3,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from selector_or_gain.brainstem.selection import gated_by_switch, selection_current
+from selector_or_gain.brainstem.selection import (
+    gated_by_switch,
+    marking_current,
+    selection_current,
+)
+from selector_or_gain.brainstem.selector import CompetitiveSelector
 from selector_or_gain.brainstem.switch import MesopontineSwitch
 from selector_or_gain.brainstem.vigilance import vigilance_current
 from selector_or_gain.connectivity import load_connectivity
@@ -207,3 +212,67 @@ def test_the_whole_chain_of_model_a():
     # The ignition must owe something to the stimulus: without one, nothing fires
     # even though the marking is being emitted.
     assert rates["awake, no stimulus"].max() < 1.0
+
+
+def test_graded_marking_reduces_to_a_single_winner() -> None:
+    """One-hot weights must give exactly what `selection_current` gives."""
+    hierarchy = np.linspace(0.0, 1.0, 40)
+    for selected in (0, 1):
+        weights = np.zeros(2)
+        weights[selected] = 1.0
+        assert marking_current(hierarchy, AMPLITUDE, weights) == pytest.approx(
+            selection_current(hierarchy, AMPLITUDE, selected)
+        )
+
+
+def test_graded_marking_splits_the_per_population_amplitude() -> None:
+    """Summed over populations the marking is the amplitude, as for one winner.
+
+    So a graded selector sends the winning population *less* than the hard
+    winner-take-all does, by its own weight. The sensitivity analysis in
+    docs/decisions.md was run with the hard limit and its working point does not
+    carry over unchanged.
+    """
+    hierarchy = np.linspace(0.0, 1.0, 40)
+    current = marking_current(hierarchy, AMPLITUDE, np.array([0.7, 0.3]))
+    one_winner = selection_current(hierarchy, AMPLITUDE, 0)
+    assert current.sum(axis=0) == pytest.approx(one_winner.sum(axis=0))
+    assert np.max(current[0]) == pytest.approx(0.7 * AMPLITUDE)
+    assert np.max(current[1]) == pytest.approx(0.3 * AMPLITUDE)
+
+
+def test_the_selector_feeds_the_marking() -> None:
+    """The chain of model A, from two stream strengths to a cortical current."""
+    hierarchy = np.linspace(0.0, 1.0, 40)
+    weights = CompetitiveSelector().select(np.array([500.0, 630.0]))
+    current = marking_current(hierarchy, AMPLITUDE, weights)
+    assert current.shape == (2, 40)
+    # The selected stream gets the larger share, and the other is not zeroed.
+    assert np.max(current[1]) > np.max(current[0]) > 0.0
+
+
+def test_graded_marking_limits() -> None:
+    hierarchy = np.linspace(0.0, 1.0, 40)
+    with pytest.raises(ValueError, match="one entry per population"):
+        marking_current(hierarchy, AMPLITUDE, np.zeros((2, 2)))
+    with pytest.raises(ValueError, match="at least one population"):
+        marking_current(hierarchy, AMPLITUDE, np.zeros(0))
+    with pytest.raises(ValueError, match="cannot be negative"):
+        marking_current(hierarchy, AMPLITUDE, np.array([1.2, -0.2]))
+
+
+def test_a_graded_selector_collapses_onto_model_b_for_equal_streams() -> None:
+    """The limit that bounds what the comparison can show.
+
+    When the two streams are exactly equivalent the selector splits the marking
+    evenly, so model A's current is flat across populations, which is the shape
+    of model B's. The two are then the same current up to one factor on the
+    amplitude, and the amplitude is a free parameter of both models, so no
+    measurement can separate them there. A discriminating test therefore needs
+    streams of *unequal* strength; see docs/decisions.md.
+    """
+    hierarchy = np.linspace(0.0, 1.0, 40)
+    amplitude = 60.0
+    graded = marking_current(hierarchy, 2.0 * amplitude, np.array([0.5, 0.5]))
+    vigilance = np.repeat(vigilance_current(hierarchy, amplitude)[None, :], 2, axis=0)
+    assert np.max(np.abs(graded - vigilance)) == 0.0
