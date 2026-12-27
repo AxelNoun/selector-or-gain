@@ -540,6 +540,79 @@ by V1 and by area 9/46d on every trial as well, so a positive result shows that
 the brainstem signal is not a common level, not that the brainstem selects.
 Visual structures of the midbrain are excluded from the test for that reason.
 
+## 28. What tests 4 to 7 show before any data (2026-12-27)
+
+Derived by simulation and written as drafts in `predictions/`. Four findings,
+none of which was expected when the tests were first formulated.
+
+1. The anaesthetic of model A does not silence the cortex. Turning the switch
+   off removes the marking and nothing else: 0.82 of trials ignite with the
+   marking and 0.79 without at 125 pA, 1.00 and 1.00 at 250 pA. Model A keeps
+   the asymmetry of the transition, off at 2.46 mV and on again at 1.45 mV, but
+   not the loss of the response.
+2. Model B loses the response and has no asymmetry: ignition at 250 pA is lost
+   and recovered at the same GABA_A factor, 1.45, within one step of 0.05.
+3. Model A gives no late, widespread response to a 20 ms cortical pulse, awake
+   or not. Model B gives one on 0.10 to 0.20 of trials after a pulse in V1 and
+   on none after a pulse in F1, over three seeds. The calibration of test 6
+   fails for A and holds only in outline for B.
+4. The first formulation of test 4 is contradicted. Model A predicts no ordering
+   from simple to executive functions, and in both models the dorsolateral
+   prefrontal areas are not the last to respond; the areas that return last in
+   B (2, F1, STPc, 25) are those that depend on the marking in A. The test does
+   not separate the models.
+
+Test 5 behaves as intended: a direct input raises the selector rate from 1.7 to
+49.9 Hz between 100 and 500 pA with no ignited trial, while the same input
+through the cortex under model B ignites every trial from 150 pA.
+
+Coverage of the brainstem, read in the articles and their supplements, not in
+the data. The IBL article names the pedunculopontine nucleus, the parabrachial
+nucleus, the laterodorsal tegmental nucleus, the cuneiform nucleus and the
+rostral and caudal pontine reticular nuclei among the regions of its analyses,
+which require at least two sessions and twenty well-isolated neurons; neuron
+counts per region are not printed. Steinmetz et al. 2019 record the midbrain
+reticular nucleus (857 neurons), the periaqueductal grey (130) and the deep
+superior colliculus (997), and no pontine region.
+
+## 29. Model A is kept as specified; a variant is declared beside it (2026-12-27)
+
+Decision 28 left a choice: let the anaesthetic of model A act on the cortex as
+well, or keep the model and report that it fails the two calibration tests. The
+author asked for the most defensible course. It is this.
+
+Model A is not changed. It was specified before these simulations, and editing
+it after seeing it fail would turn a prediction into a fit. Its failure on tests
+6 and 7 is a result and is reported as one.
+
+A variant, A-prime, is declared next to it and labelled post hoc everywhere it
+appears. On the sleep branch of the switch the GABA_A conductances of the cortex
+are scaled by one factor (`cortex_under_switch`). Three reasons for this form
+and no other. The anaesthetic still acts on the switch alone, which is the claim
+of Devor and Baron; the cortical change is a consequence of the switch, not a
+second site of drug action, so the variant does not become model B. It reuses
+the operation model B already has, so no new mechanism enters. And it costs one
+parameter, counted apart: A-prime carries six against three, and the comparison
+of record stays A against B.
+
+The alternative considered was to let the drug act on the cortex directly in
+model A, as it does in B. It was rejected because the loss of the response
+would then come from the cortex and the switch would add nothing but a delay.
+
+What the variant does, with the dose ramped on the switch in steps of 0.1 mV
+and both states carried over, 20 trials, three seeds:
+
+| Factor on the sleep branch | Stimulus | Response lost at | Response back at |
+| --- | --- | --- | --- |
+| 1.0, model A as specified | 125 and 250 pA | never | never lost |
+| 1.2 | 125 and 250 pA | 2.6 mV | 1.4 mV |
+| 1.5 | 125 and 250 pA | 2.6 mV | 1.4 mV |
+
+The three seeds give the same doses in every row. The variant has both the loss
+and the asymmetry, and the asymmetry is the one of the switch, 2.46 against
+1.45 mV. It does not repair test 6: the awake response to a brief pulse is that
+of model A and has no late component.
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
