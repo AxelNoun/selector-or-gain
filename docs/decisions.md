@@ -613,6 +613,49 @@ and the asymmetry, and the asymmetry is the one of the switch, 2.46 against
 1.45 mV. It does not repair test 6: the awake response to a brief pulse is that
 of model A and has no late component.
 
+## 30. Three open points of decision 29, closed by simulation (2026-12-27)
+
+Decision 29 left three things unverified. Each was simulated on three seeds,
+after the variant was declared and before any data.
+
+**The factor of the variant has a floor and no preferred value.** Same protocol
+as decision 29, factors below 1.2:
+
+| Factor on the sleep branch | Response to 125 pA | Response to 250 pA |
+| --- | --- | --- |
+| 1.05, 1.1, 1.15 | lost at 2.6 mV, back at 1.4 mV | never lost |
+| 1.2, 1.5, 2.0, 3.0 | lost at 2.6 mV, back at 1.4 mV | lost at 2.6 mV, back at 1.4 mV |
+
+The doses of loss and return are those of the switch for every factor tried, so
+no prediction of the variant on tests 3, 4 and 7 depends on the value. The
+variant needs a factor of 1.2 or more to lose the response to a strong stimulus;
+the floor lies between 1.15 and 1.2. The factor is therefore not tuned: any
+value from 1.2 up, tried as far as 3.0, gives the same result. It stays a
+counted parameter because the data of test 7 do not identify it.
+
+**The variant on the other tests.** Awake, it is model A to the bit: the same
+parameter object, and the same trajectory under the same seed in closed loop
+(maximum difference 0 Hz). Tests 1, 2 and 5 and the awake part of test 6 are
+therefore those of A. Test 3: the response is lost at 2.6, 4.1 and 7.4 mV for a
+lesion of 0, 40 and 80%, which are the doses at which the switch of model A
+turns off on a grid of 0.1 mV. Test 4: when the switch turns back on, 18 to 25
+areas recover within 20 ms and the latency does not follow the hierarchy
+(Spearman rho from -0.24 to 0.12, p of 0.34 or more, n = 18 to 25); the variant
+predicts a return in one block. Test 6 on the sleep branch: no ignited trial
+after a 20 ms pulse.
+
+**Why model A fails test 6.** The cause is the duration of the pulse. Awake,
+with a pulse of 500 pA on V1, model A ignites in no trial after 20 or 50 ms, in
+0.00 to 0.04 of trials after 100 ms, 0.52 to 0.68 after 200 ms and 0.98 to 1.00
+after 500 ms. Model B ignites in 0.04 to 0.08 of trials after 20 ms and 0.82 to
+0.90 after 200 ms. The selector engages on every pulse (marking of 55 to 60 pA)
+but the marking comes after a short pulse has ended, whereas the vigilance of B
+is already there. Model A is not changed for this. The failure stays reported,
+now with its cause, and it yields a prediction of A: no late response to a
+stimulation shorter than about 100 ms.
+
+Scripts: `test7_variante.py`, `variante_autres_tests.py`, `test6_duree.py`.
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
