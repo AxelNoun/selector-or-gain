@@ -24,7 +24,8 @@ concluded (assay sensitivity).
 (Jones and Tukey 2000).
 
 Assumption of both: animal means are independent and close to normal. The
-error rates were also measured with skewed scores (decision 31).
+level of the intervals was set so that the error rate also holds with strongly
+skewed scores (decisions 31 and 32).
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ from scipy.stats import t as student
 
 __all__ = [
     "ALPHA_FAMILY",
+    "ALPHA_INTERVAL",
     "ALPHA_TEST",
     "DISCRIMINATING_TESTS",
     "MIN_ANIMALS",
@@ -50,8 +52,12 @@ __all__ = [
 ALPHA_FAMILY = 0.05
 #: Tests 1, 2 and 3; tests 4 to 7 return no verdict.
 DISCRIMINATING_TESTS = 3
-#: Bonferroni share of one test. Every interval is two-sided at 1 - ALPHA_TEST.
+#: Bonferroni share of one test: the most a wrong verdict may cost it.
 ALPHA_TEST = ALPHA_FAMILY / DISCRIMINATING_TESTS
+#: Every interval is two-sided at 1 - ALPHA_INTERVAL, 98.75%. Stricter than the
+#: share of a test: at that share a wrong "for B" exceeded it with strongly
+#: skewed scores, at this level it does not (decision 32).
+ALPHA_INTERVAL = 0.0125
 #: Share of the positive-control effect below which an effect counts as absent.
 #: Half is the usual retained share of non-inferiority margins (FDA 2016).
 RETAINED_SHARE = 0.5
@@ -112,7 +118,7 @@ def presence_verdict(
     control: np.ndarray,
     animals: np.ndarray,
     *,
-    alpha: float = ALPHA_TEST,
+    alpha: float = ALPHA_INTERVAL,
     share: float = RETAINED_SHARE,
 ) -> Verdict:
     """Is an effect present (model A) or absent (model B) in the tested region?
@@ -158,7 +164,7 @@ def direction_verdict(
     animals: np.ndarray,
     *,
     positive: str = "A",
-    alpha: float = ALPHA_TEST,
+    alpha: float = ALPHA_INTERVAL,
 ) -> Verdict:
     """Sign of a difference on which the two models predict opposite signs.
 

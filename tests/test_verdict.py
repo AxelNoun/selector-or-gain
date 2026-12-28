@@ -6,6 +6,7 @@ from scipy.stats import ttest_1samp
 
 from selector_or_gain.analysis.verdict import (
     ALPHA_FAMILY,
+    ALPHA_INTERVAL,
     ALPHA_TEST,
     DISCRIMINATING_TESTS,
     animal_means,
@@ -25,6 +26,18 @@ def sessions(mean: float, seed: int, spread: float = 0.02) -> np.ndarray:
 
 def test_the_family_rate_is_split_over_the_discriminating_tests() -> None:
     assert ALPHA_TEST * DISCRIMINATING_TESTS == pytest.approx(ALPHA_FAMILY)
+
+
+def test_the_intervals_are_stricter_than_the_share_of_a_test() -> None:
+    """The margin that keeps the error rate with skewed scores (decision 32)."""
+    assert ALPHA_INTERVAL < ALPHA_TEST
+
+
+def test_the_default_interval_is_at_the_stated_level() -> None:
+    values = sessions(0.1, seed=2)
+    default = direction_verdict(values, ANIMALS)
+    explicit = direction_verdict(values, ANIMALS, alpha=ALPHA_INTERVAL)
+    assert default.intervals == explicit.intervals
 
 
 def test_sessions_are_averaged_within_each_animal() -> None:
