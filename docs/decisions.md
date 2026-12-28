@@ -847,6 +847,64 @@ document itself:
 - Weston SJ, Ritchie SJ, Rohrer JM, Przybylski AK. Adv Methods Pract Psychol
   Sci 2019;2(3):214-227. doi:10.1177/2515245919848684
 
+## 32. Three open points of decision 31, closed (2026-12-28)
+
+**The level of the intervals is raised to 98.75%.** Decision 31 found that with
+strongly skewed scores a wrong "for B" reached 0.0179, above the share of one
+test, 0.0167. Two other intervals were tried on the same synthetic data and do
+no better: the modified t interval of Johnson (1978), coded from memory of its
+formula and not checked against the article, gives 0.0176; a studentised
+bootstrap gives 0.0515 with three animals (script `regle_intervalles.py`,
+criterion written in the script before its output was read). The Student
+interval is kept and its level is set by simulation instead, at the first of
+three values tried that keeps the worst rate under 0.0167 in every condition,
+skewed scores included (20 000 data sets per condition, 3 to 40 animals, script
+`regle_niveau_part.py`):
+
+| Share | Level of the intervals | Worst wrong "for A" | Worst wrong "for B" | Within 0.0167 |
+| --- | --- | --- | --- | --- |
+| 0.5 | 98.33% | 0.0040 | 0.0184 | no |
+| 0.5 | 98.75% | 0.0029 | 0.0146 | yes |
+| 0.5 | 99% | 0.0022 | 0.0123 | yes |
+
+With normal scores the worst rate at 98.75% is 0.0079. The family-wise rate of
+0.05 therefore holds for scores as skewed as a centred exponential, which is
+more skewed than a mean of cross-validated accuracies is expected to be. The
+cost with 10 animals and noise of half the control: a correct "for A" falls
+from 0.94 to 0.92, a correct "for B" from 0.32 to 0.28. The code and the drafts
+now say 98.75%; the 98.33% of decision 31 is superseded.
+
+**The share of one half is more than a convention.** The same simulation, at
+98.75%:
+
+| Share | Worst wrong "for B", skewed scores | Correct "for B", 10 animals | Correct "for B", 20 animals |
+| --- | --- | --- | --- |
+| 0.25 | 0.0250 | 0.07 | 0.19 |
+| 0.5 | 0.0146 | 0.28 | 0.69 |
+| 0.75 | 0.0075 | 0.52 | 0.93 |
+
+A share of 0.25 cannot be tested within the error budget and almost never
+returns a verdict at these sample sizes. A share of 0.75 is well controlled but
+calls absent an effect three quarters the size of the one in visual cortex,
+which model B does not predict. One half is the smallest of the three whose
+error rate holds. It stays the share of record; the verdicts at 0.25 and 0.75
+are reported beside it, with the note that the first is not error-controlled.
+The author asked for the point to be settled and did not choose another value.
+
+**The animals of test 1 are enough for a verdict to be possible.** Extended Data
+Table 1 of Steinmetz et al. (2019) gives the number of mice per region, out of
+10: midbrain reticular nucleus 7, primary visual area 8, secondary motor area
+9. At least 7 + 8 - 10 = 5 mice therefore have both regions of test 1, and at
+least 6 both regions of test 2, above the minimum of three; the exact numbers
+need the session list. They are few: at 98.75%, with noise of half the control,
+5 animals give a correct "for A" in 0.18 of cases and 7 animals in 0.57; a
+correct "for B" in 0.05 and 0.13. Test 1 on this data set can support A and is
+unlikely to support B. This is stated before the data are opened.
+
+Source added: Johnson NJ. J Am Stat Assoc 1978;73(363):536-544.
+doi:10.1080/01621459.1978.10480051 (record checked on Crossref; article not
+read).
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
