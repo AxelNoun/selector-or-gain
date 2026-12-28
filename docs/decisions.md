@@ -656,6 +656,197 @@ stimulation shorter than about 100 ms.
 
 Scripts: `test7_variante.py`, `variante_autres_tests.py`, `test6_duree.py`.
 
+## 31. How a result is read: the decision rules (2026-12-28)
+
+The drafts of tests 1 to 3 said "for A", "for B" or "inconclusive" without a
+number. This decision fixes the rule, before any data is opened. It is coded in
+`src/selector_or_gain/analysis/verdict.py`, so that the rule that is frozen is
+the rule that will run.
+
+**Three outcomes, fixed in advance.** The protocol of the adversarial
+collaboration on consciousness states for each theory which outcomes support,
+refute or challenge it before the data exist (Melloni et al. 2021; Melloni et
+al. 2023). The same is done here, per test, with no pooled score.
+
+**A model that predicts no effect cannot be supported by a non-significant
+test** (Altman and Bland 1995). Model B predicts no side information in the
+brainstem (test 1) and no separation of detected from missed trials there (test
+2). Absence is therefore shown the way equivalence is shown: by rejecting every
+effect at least as large as a stated bound (Schuirmann 1987; Lakens 2017).
+
+**The bound comes from a positive control, not from the models.** The models
+give currents in pA and rates of model populations; they do not give the size
+of a decoding score in recorded units, so no bound can honestly be derived from
+them. The bound is a share of the same score measured in the same animals in a
+region where the effect is established: primary visual cortex for the side of
+the stimulus (test 1), secondary motor cortex for detection (test 2). The
+contrast "effect minus share of control" is tested directly, as in three-arm
+non-inferiority trials (Pigeot et al. 2003). The share is one half: the FDA
+guidance on non-inferiority trials (2016, p. 28) states that "Choosing M2 as 50%
+of M1 has become usual practice" for cardiovascular outcome studies. It is a
+convention, taken from another field, and is declared as such: the verdict of
+record uses 0.5, and the verdicts at 0.25 and 0.75 are reported beside it.
+
+**No verdict without assay sensitivity.** If the positive control is not itself
+above zero, the recordings could not have shown the effect, and the test is
+inconclusive whatever the tested region shows (FDA 2016, p. 2).
+
+**The verdicts.** One two-sided interval per quantity.
+
+| Effect in the tested region | Effect minus half of the control | Verdict |
+| --- | --- | --- |
+| interval above zero | interval not below zero | for A |
+| interval not above zero | interval below zero | for B |
+| interval above zero | interval below zero | inconclusive: present but weak |
+| anything else, or control not above zero | | inconclusive |
+
+Where the two models predict opposite signs (test 3, and the latency difference
+of test 2), the rule is the three-way directional one of Jones and Tukey (2000):
+interval above zero, below zero, or containing zero.
+
+**The score.** For decoding, the balanced accuracy of a cross-validated
+regularised logistic regression minus the mean of its null distribution: the
+estimator of the IBL brain-wide map (International Brain Laboratory 2025). Its
+window, 0 to 100 ms after stimulus onset, is not kept: the same article gives
+latencies of about 100 to 120 ms for visual encoding in the midbrain and
+pontine reticular nuclei, so that window would end before the signal under
+test. The window is 0 to 200 ms, the span in which model A states that the
+side is carried (test 1), on trials with no movement in it. That choice uses a
+published latency and is declared as such. The null comes
+from pseudo-sessions where the generative process of the task is known, because
+shuffling trials gives false positives on drifting signals (Harris 2020, a
+preprint that has not been peer reviewed); elsewhere, from permutation of the
+labels within contrast level.
+
+**The unit is the animal.** Sessions are nested in animals and are not
+independent (Aarts et al. 2014). Sessions are averaged within each animal and
+the interval is a Student interval on the animal means; only animals in which
+both regions were recorded enter the presence rule. A hierarchical bootstrap
+over animals and sessions (Saravanan et al. 2020) was coded first and rejected
+on its measured error rate. Synthetic scores with a known truth, two sessions
+per animal, noise of half the control effect, 2000 data sets, nominal rate
+0.0083 per side:
+
+| Animals | Bootstrap, "for A" when B is true | Bootstrap, "for B" at the bound |
+| --- | --- | --- |
+| 5 | 0.0330 | 0.0290 |
+| 10 | 0.0205 | 0.0125 |
+| 20 | 0.0110 | 0.0070 |
+| 40 | 0.0050 | 0.0015 |
+
+Steinmetz et al. (2019) recorded 10 mice. The bootstrap would have run at more
+than twice its stated rate there.
+
+**Multiplicity.** Three tests return a verdict. The family-wise rate is 0.05,
+split by Bonferroni: every interval is two-sided at 1 - 0.05/3, that is 98.33%.
+
+**Measured error rates of the rule retained.** 10 000 synthetic data sets per
+condition, 3 to 40 animals, noise of 0.5, 1 and 2 times the control effect,
+animal effects independent or half shared between the two regions (script
+`regle_decision_taux.py`). With normal scores the worst rates over all
+conditions are 0.0097 for a wrong "for A" and 0.0095 for a wrong "for B",
+against a nominal 0.0083 and a Monte Carlo standard error of 0.0009. With
+strongly skewed scores (centred exponential) a wrong "for A" stays at 0.0033 or
+less and a wrong "for B" reaches 0.0179. Three tests at that rate would give a
+family-wise rate of 0.054 instead of 0.05. The assumption of near-normal animal
+means therefore matters for the verdict "for B" and is to be checked on the
+positive control before the tested region is looked at.
+
+Share of correct verdicts, normal scores, independent animal effects:
+
+| Noise | Animals | "for A" when the effect equals the control | "for B" when the effect is zero |
+| --- | --- | --- | --- |
+| 0.5 | 5 | 0.25 | 0.07 |
+| 0.5 | 10 | 0.94 | 0.32 |
+| 0.5 | 20 | 1.00 | 0.73 |
+| 0.5 | 40 | 1.00 | 0.98 |
+| 1.0 | 10 | 0.17 | 0.05 |
+| 1.0 | 20 | 0.70 | 0.18 |
+| 1.0 | 40 | 0.99 | 0.43 |
+
+A verdict for B is much harder to reach than a verdict for A. With 10 animals
+the rule will most often return "inconclusive" if B is true. That is the price
+of not reading absence into a wide interval, and it is stated here so that an
+inconclusive result is not mistaken for a failure of the analysis.
+
+**What is already known from the published articles.** The data are not new, so
+what the articles already report is declared (Weston et al. 2019; van den Akker
+et al. 2021). The IBL brain-wide map reports decoding of the stimulus side in
+the midbrain reticular nucleus and in the motor layers of the superior
+colliculus, and later visual encoding in those two regions and in the rostral
+pontine reticular nucleus. Steinmetz et al. (2019) report choice-selective
+neurons in the midbrain reticular nucleus, neurons that encode the visual
+stimulus "occasionally" in several midbrain nuclei including that one, and
+visual responses on missed trials. That some visual signal reaches the midbrain
+tegmentum is therefore already published, and test 1 is not blind on it. The
+part on detected trials is demoted to a replication. The confirmatory outcome
+of test 1 is the side decoded on missed trials at no movement, against the
+bound set by the positive control: a score of that kind was not found in the
+text of either article. Missed trials exist only in Steinmetz et al. (stimulus
+present, wheel not turned); in the IBL task the mouse must turn the wheel within
+60 s.
+
+**The base of the contrast-to-current map is a nuisance parameter.** Decision 26
+left it free. It is not chosen: every prediction that uses the map is given for
+each of the bases 0, 125, 130 and 135 pA, as a multiverse (Steegen et al. 2016).
+On the unequal pairs of the task the stream that dominates is the same for all
+four (decision 26); at equal contrasts the share of ignited trials moves with
+the base, which is why that difference stays a lead and returns no verdict. No
+verdict of tests 1 to 3 depends on the base: test 1 takes the single-stimulus
+form (decision 27). If a single value is needed later, it is set from the
+false-alarm rate of the behaviour, which does not involve the neural outcome
+and so cannot select for it (Kriegeskorte et al. 2009).
+
+**Alternatives considered.** A Bayes factor between the two models (Lakens et
+al. 2020) needs each model to give a distribution of the measured score; they
+do not, so the prior on the effect under A would be invented. A bound set at
+the effect the study has 33% power to detect (Simonsohn 2015) was designed to
+evaluate a replication against an original study, and there is none here.
+
+**Limits.** The share of one half is a convention. The rule assumes animal
+means close to normal. Test 3 rests on published group data that are not yet in
+hand, so its rule is fixed only in form: the sign of the dose ratio between
+lesioned and intact animals, read with the directional rule.
+
+Sources, each checked against its record in PubMed, Crossref, bioRxiv or the
+document itself:
+
+- Aarts E, Verhage M, Veenvliet JV, Dolan CV, van der Sluis S. Nat Neurosci
+  2014;17(4):491-6. doi:10.1038/nn.3648
+- Altman DG, Bland JM. BMJ 1995;311(7003):485. doi:10.1136/bmj.311.7003.485
+- Food and Drug Administration. Non-Inferiority Clinical Trials to Establish
+  Effectiveness: Guidance for Industry. November 2016.
+- Harris KD. Nonsense correlations in neuroscience. bioRxiv 2020.
+  doi:10.1101/2020.11.29.402719
+- International Brain Laboratory. Nature 2025;645:177.
+  doi:10.1038/s41586-025-09235-0
+- Jones LV, Tukey JW. Psychol Methods 2000;5(4):411-4.
+  doi:10.1037/1082-989x.5.4.411
+- Kriegeskorte N, Simmons WK, Bellgowan PSF, Baker CI. Nat Neurosci
+  2009;12(5):535-40. doi:10.1038/nn.2303
+- Lakens D. Soc Psychol Personal Sci 2017;8(4):355-362.
+  doi:10.1177/1948550617697177
+- Lakens D, McLatchie N, Isager PM, Scheel AM, Dienes Z. J Gerontol B Psychol
+  Sci Soc Sci 2020;75(1):45-57. doi:10.1093/geronb/gby065
+- Melloni L, Mudrik L, Pitts M, Koch C. Science 2021;372(6545):911-912.
+  doi:10.1126/science.abj3259
+- Melloni L, Mudrik L, Pitts M, et al. PLoS One 2023;18(2):e0268577.
+  doi:10.1371/journal.pone.0268577
+- Pigeot I, Schäfer J, Röhmel J, Hauschke D. Stat Med 2003;22(6):883-99.
+  doi:10.1002/sim.1450
+- Saravanan V, Berman GJ, Sober SJ. Neurons Behav Data Anal Theory 2020;3(5).
+- Schuirmann DJ. J Pharmacokinet Biopharm 1987;15(6):657-80.
+  doi:10.1007/BF01068419
+- Simonsohn U. Psychol Sci 2015;26(5):559-69. doi:10.1177/0956797614567341
+- Steegen S, Tuerlinckx F, Gelman A, Vanpaemel W. Perspect Psychol Sci
+  2016;11(5):702-712. doi:10.1177/1745691616658637
+- Steinmetz NA, Zatka-Haas P, Carandini M, Harris KD. Nature 2019;576:266-273.
+  doi:10.1038/s41586-019-1787-x
+- Van den Akker OR, Weston S, Campbell L, Chopik B, et al. Meta-Psychology
+  2021;5. doi:10.15626/mp.2020.2625
+- Weston SJ, Ritchie SJ, Rohrer JM, Przybylski AK. Adv Methods Pract Psychol
+  Sci 2019;2(3):214-227. doi:10.1177/2515245919848684
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
