@@ -83,6 +83,25 @@ logit link also accounts for almost all of the difference in hierarchy. That the
 authors used it is an inference from this match. The defaults follow the articles
 and were not changed to match the file.
 
+## Steinmetz et al. 2019
+
+- Source: figshare, [doi:10.6084/m9.figshare.9974357.v3](https://doi.org/10.6084/m9.figshare.9974357.v3),
+  the data of Steinmetz et al. 2019
+  ([doi:10.1038/s41586-019-1787-x](https://doi.org/10.1038/s41586-019-1787-x)).
+- License: CC BY 4.0, read on the record page on 2026-12-29.
+- Size: 8.86 GB, 16.5 GB unpacked.
+- SHA-256 of the archive:
+  `a3d883b9c473a50843447a7b0d0a4aa57d359c556fc7a30e5326f1a4608e9fa2`
+
+      python data/download_steinmetz.py
+
+  downloads the archive to `data/raw/steinmetz/`, checks its size and checksum and
+  unpacks it there. Nothing is modified afterwards.
+
+Content, checked on the files: 39 sessions from 10 mice, 10,050 trials. The 9,538
+trials the article counts are those flagged in `trials.included`, which removes the
+trials the authors call disengaged.
+
 ## Hierarchy and spine counts
 
 - The hierarchy of the 40 areas is also published on BALSA, study
