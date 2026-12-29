@@ -66,10 +66,19 @@ scaled by one factor, `cortex_under_switch`.
 factor. It is not in the table above, and every result will be reported for
 model A first and for the variant second.
 
+## One parameter of test 5 alone
+
+**Test 5 adds one parameter to each model**: the gain from stimulus temperature
+to input current. It enters the selector directly in model A and somatosensory
+cortex in model B. No other test feeds a graded physical stimulus into the
+models, so it is counted for test 5 only, six against four, and the difference
+between the models is unchanged at two.
+
 ## What would change this document
 
-Opening the supplementary table of Mysore and Knudsen (2012) would let the
-divisive and reciprocal coefficients be declared as read from the literature
-rather than chosen here, taking model A from five to three. That table has not
-been obtained: the publisher's page serves it behind a verification step that
-automated access does not pass.
+Nothing foreseen. The supplementary table of Mysore and Knudsen (2012) was
+expected to let the divisive and reciprocal coefficients be declared as read
+from the literature, taking model A from five to three. It was obtained and
+read on 2026-12-29 and does not: its coefficients belong to another response
+function and another form of inhibition (decision 34 of `docs/decisions.md`).
+The count stays at five.

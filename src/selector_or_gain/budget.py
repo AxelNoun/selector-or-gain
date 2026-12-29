@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-__all__ = ["FREE", "VARIANT_A_PRIME", "Parameter", "count_free"]
+__all__ = ["FREE", "TEST_5_ONLY", "VARIANT_A_PRIME", "Parameter", "count_free"]
 
 
 @dataclass(frozen=True)
@@ -91,6 +91,19 @@ VARIANT_A_PRIME: tuple[Parameter, ...] = (
         ("A",),
         "factor on the GABA_A conductances of the cortex while the switch sits "
         "on its sleep branch, `cortex_under_switch`; no value is fitted",
+    ),
+)
+
+
+#: What test 5 adds, to both models and to that test alone. No other test feeds
+#: a graded physical stimulus into the models, so it stays out of FREE.
+TEST_5_ONLY: tuple[Parameter, ...] = (
+    Parameter(
+        "nociceptive input gain",
+        ("A", "B"),
+        "current per degree of stimulus temperature; it enters the selector "
+        "directly in model A and somatosensory cortex in model B, and no value "
+        "is fitted",
     ),
 )
 

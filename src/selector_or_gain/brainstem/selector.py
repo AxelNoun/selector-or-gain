@@ -43,10 +43,11 @@ wrong: it decides whether the published targets can be met at all. Measured, at
 the reference of 500 pA over 400 to 800 pA: at lambda = 1 the smallest r meeting
 both targets is 26.5; at lambda = 4 it is 35.1; at lambda = 0.25 **no r up to
 400 meets them**, the fall staying at a third of the range. It is therefore a
-second quantity that constrains the circuit, fixed here at 1, which sits inside
-the published range d_in in [0, 3] of Mysore and Knudsen without being a value
-read from their work. Whether it counts against model A's parameter budget is
-left open and argued in docs/decisions.md; it is not settled here.
+second quantity that constrains the circuit, fixed here at 1. It is not a
+value read from Mysore and Knudsen and cannot be compared with theirs: lambda
+divides the output, as their d_out does, but their coefficients multiply
+rates of another response function (decision 34). It counts against the
+parameter budget of model A (`budget.py`).
 
 The output is deliberately not a hard winner-take-all. Mysore and Knudsen are
 explicit that switch-like responses in the optic tectum do not drive the loser to

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from selector_or_gain.budget import FREE, VARIANT_A_PRIME, count_free
+from selector_or_gain.budget import FREE, TEST_5_ONLY, VARIANT_A_PRIME, count_free
 
 DOCUMENT = Path(__file__).resolve().parents[1] / "predictions/parameter-budget.md"
 
@@ -52,3 +52,12 @@ def test_the_variant_is_counted_apart_and_stated() -> None:
     text = DOCUMENT.read_text(encoding="utf-8")
     assert "Variant A-prime carries six" in text
     assert count_free("A") + len(VARIANT_A_PRIME) == 6
+
+
+def test_the_parameter_of_test_5_is_counted_apart_and_for_both_models() -> None:
+    """Neither model gains from it, and the count of record does not move."""
+    assert len(TEST_5_ONLY) == 1
+    assert TEST_5_ONLY[0].models == ("A", "B")
+    assert not set(TEST_5_ONLY) & set(FREE)
+    text = DOCUMENT.read_text(encoding="utf-8")
+    assert "Test 5 adds one parameter to each model" in text
