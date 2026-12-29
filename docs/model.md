@@ -1,4 +1,6 @@
-# Shared cortical model
+# Models
+
+## Shared cortex
 
 Models A and B use the same simulated cortex. It follows the equations of Klatzmann
 et al. (2025), Cell Reports 44(3): 115372,
@@ -6,13 +8,13 @@ et al. (2025), Cell Reports 44(3): 115372,
 referred to as "the article". Equation numbers are those of the published STAR
 Methods. Choices and deviations are explained in [decisions.md](decisions.md).
 
-## Structure
+### Structure
 
 Forty areas, each with two excitatory populations (E1, E2) and one inhibitory
 population (I). `[k]` is the target area and `[l]` the source area. In every
 matrix, rows are targets and columns are sources.
 
-## Equations
+### Equations
 
 | Quantity | Expression | Source |
 | --- | --- | --- |
@@ -43,7 +45,7 @@ E1 projects to E1 and E2 to E2 in other areas. The gating variables that drive I
 equations 18 and 19 are summed over E1 and E2. The article leaves this index
 implicit; the sum is taken from the authors' code.
 
-## Parameters
+### Parameters
 
 All values come from Table S1 of the article unless the last column says otherwise.
 
@@ -84,6 +86,102 @@ Assigning this current to the brainstem is a choice of this project. The article
 never mentions the brainstem. Dehaene and Changeux relate their current to
 cholinergic, noradrenergic and serotoninergic nuclei of the brainstem, basal
 forebrain and hypothalamus.
+
+## The brainstem of model A
+
+Model A adds three pieces to the shared cortex: a selector that reads the cortex
+and returns one weight per stream, a marking current distributed by those
+weights, and a state switch that gates the marking. Their reasons are in
+decisions 8 to 23 and 34 of [decisions.md](decisions.md); the free parameters
+are counted in [parameter-budget.md](../predictions/parameter-budget.md).
+
+### Reading the cortex
+
+`brainstem/ascending.py`. The strength v_k of stream k is the total excitatory
+current of population E_k (Eq. 16, in pA), taken at its maximum over the areas
+that the marking does not target, the lowest quarter of the hierarchy. No
+conversion is needed, because the selector uses the transfer function of the
+cortex, which takes a current. A current can also be added to v_k without
+passing through the cortex (`direct` in `brainstem/loop.py`); it is used for
+the nociceptive input of test 5 only.
+
+### Selector
+
+`brainstem/selector.py`. For streams k, with j running over the others, and f
+the rate function of Eq. 22:
+
+| Quantity | Expression | Source |
+| --- | --- | --- |
+| Inhibitory units | I_k = f(v_k) / (1 + r sum over j of I_j), solved as a fixed point | form of Eq. 6 to 8 of Mysore and Knudsen (2012) |
+| Output units | s_k = f(v_k) / (1 + lambda sum over j of I_j) | same |
+| Weights | w_k = s_k / sum of s | chosen here |
+| Rule of silence | no marking on a trial where the largest v_k is at or below b / a = 400 pA | chosen here, decision 20 |
+
+The circuit of Mysore and Knudsen describes the avian optic tectum and nucleus
+isthmi. Its use for the mammalian mesopontine tegmentum is an assumption of this
+project. Only the form of the equations is taken from their article: their
+response function and their coefficients are not used (decision 34).
+
+### Marking
+
+`brainstem/selection.py`, `brainstem/loop.py`. The current added to population
+E_k is A w_k on the areas the vigilance current of model B targets, the 30
+areas highest in the hierarchy, and zero elsewhere. It is recomputed from the
+cortical currents at every integration step. A is an amplitude per population,
+so that a fully selected stream receives what each population receives under
+model B at the same amplitude (decision 13).
+
+### State switch
+
+`brainstem/switch.py`. Mutual inhibition between a sleep-promoting inhibitory
+population (v) and a wake-promoting monoaminergic population (m), from Phillips
+and Robinson (2007), J Biol Rhythms 22(2): 167-179,
+[doi:10.1177/0748730406297512](https://doi.org/10.1177/0748730406297512), as
+transcribed by Skeldon, Dijk and Derks (2014), PLoS ONE 9(8): e103877,
+equations (5) and (6). The equations and values used here were read in the
+second article.
+
+| Quantity | Expression | Source |
+| --- | --- | --- |
+| Firing rate | Q(V) = Q_max / (1 + exp(-(V - theta) / sigma)) | Skeldon et al., Eq. 5 |
+| Inhibitory population | tau_v dV_v/dt = -V_v - nu_vm Q(V_m) + D_v | Eq. 6 |
+| Monoaminergic population | tau_m dV_m/dt = -V_m - nu_mv Q(V_v) + D_m | Eq. 6 |
+| Awake | Q(V_m) > Q(V_v) | chosen here, decision 11 |
+| Lesion of a share x | nu_mv replaced by (1 - x) nu_mv | chosen here, decision 10 |
+| Gate | the marking is sent only while the switch is awake | chosen here, decision 14 |
+
+D_v is an exogenous drive. The homeostatic and circadian terms of their
+equation (7) are left out (decision 9). With the published parameters the
+switch has two stable states for D_v between 1.45 and 2.46 mV; a lesion of 50%
+moves that range to 3.63 to 4.56 mV.
+
+### Parameters of model A
+
+| Name | Value | Status | Source |
+| --- | --- | --- | --- |
+| a, b, d of the selector | 0.135 Hz/pA, 54 Hz, 0.308 s | shared with the cortex | Klatzmann et al., Table S1 |
+| Reciprocal inhibition r | 26.5 | free | chosen here, decision 16 |
+| Divisive inhibition lambda | 1 | free | chosen here, decisions 16b and 34 |
+| Readout over sensory areas | maximum | free, discrete | chosen here after a measurement, decision 18 |
+| Marking amplitude A | 60 pA | free | chosen here, decision 15 |
+| Share of areas marked | 0.75 | shared with model B | Klatzmann et al., vigilance current; decision 13 |
+| Q_max, theta, sigma | 100 s^-1, 10 mV, 3 mV | fixed | Skeldon et al., Table 1, column "PR" |
+| nu_vm, nu_mv | 2.1, 1.8 mV s | fixed | same |
+| tau_v, tau_m | 10, 10 s | fixed | same |
+| D_m | 1.3 mV | fixed | same |
+
+r is the smallest value, rounded up, for which the selector meets two properties
+that Mysore and Knudsen report, on a range set in this project (competitor from
+400 to 800 pA): the response of the reference stream falls from 90% to 10% over
+at most a fifth of the range (0.200 at a reference of 500 pA), and the point of
+the fall follows the reference (displacement ratio 0.96 between references of
+500 and 600 pA). With r = 0 the ratio is 0. The range and the references are
+conventions of this project, so r is not a measured quantity.
+
+Variant A-prime, declared after simulation and counted apart (decision 29),
+scales the GABA conductances of the cortex by one more free factor while the
+switch is asleep. Test 5 adds one gain, from stimulus temperature to current, to
+each model.
 
 ## Detection task
 
