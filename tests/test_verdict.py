@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from scipy.stats import ttest_1samp
+from scipy.stats import ttest_1samp, ttest_ind
 
 from selector_or_gain.analysis.verdict import (
     ALPHA_FAMILY,
@@ -11,6 +11,7 @@ from selector_or_gain.analysis.verdict import (
     DISCRIMINATING_TESTS,
     animal_means,
     direction_verdict,
+    direction_verdict_groups,
     presence_verdict,
 )
 
@@ -102,6 +103,32 @@ def test_direction_verdict_names_the_model_of_each_sign() -> None:
     swapped = direction_verdict(sessions(0.1, 19), ANIMALS, positive="B")
     assert (up.label, down.label, flat.label) == ("A", "B", "inconclusive")
     assert swapped.label == "B"
+
+
+def test_the_group_rule_is_the_welch_interval() -> None:
+    rng = np.random.default_rng(23)
+    treated, control = rng.normal(3.0, 1.0, 9), rng.normal(1.0, 0.3, 6)
+    verdict = direction_verdict_groups(
+        (treated.mean(), control.mean()),
+        (treated.std(ddof=1), control.std(ddof=1)),
+        (treated.size, control.size),
+        alpha=0.05,
+    )
+    reference = ttest_ind(treated, control, equal_var=False)
+    low, high = reference.confidence_interval(0.95)
+    assert verdict.intervals["difference"] == pytest.approx((low, high))
+    assert verdict.label == "A"
+    assert verdict.animals == 15
+
+
+def test_the_group_rule_reads_both_signs_and_refuses_small_groups() -> None:
+    down = direction_verdict_groups((1.0, 3.0), (0.5, 0.5), (8, 8))
+    flat = direction_verdict_groups((1.0, 1.1), (2.0, 2.0), (8, 8))
+    assert (down.label, flat.label) == ("B", "inconclusive")
+    with pytest.raises(ValueError, match="fewer than 3 animals"):
+        direction_verdict_groups((1.0, 3.0), (0.5, 0.5), (2, 8))
+    with pytest.raises(ValueError, match="standard deviations"):
+        direction_verdict_groups((1.0, 3.0), (0.0, 0.0), (8, 8))
 
 
 def test_edge_cases_are_refused() -> None:

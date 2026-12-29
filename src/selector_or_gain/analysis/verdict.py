@@ -21,7 +21,8 @@ otherwise the recordings could not have shown the effect and nothing is
 concluded (assay sensitivity).
 
 `direction_verdict`, for a test in which the two models predict opposite signs
-(Jones and Tukey 2000).
+(Jones and Tukey 2000), and `direction_verdict_groups` for the same rule on two
+published groups.
 
 Assumption of both: animal means are independent and close to normal. The
 level of the intervals was set so that the error rate also holds with strongly
@@ -45,6 +46,7 @@ __all__ = [
     "Verdict",
     "animal_means",
     "direction_verdict",
+    "direction_verdict_groups",
     "presence_verdict",
 ]
 
@@ -172,13 +174,46 @@ def direction_verdict(
     verdict is inconclusive whenever the interval contains zero.
     """
     _check_alpha(alpha)
+    means = animal_means(difference, animals)[:, 0]
+    interval = _interval(means, alpha, "the difference")
+    return _read_sign(interval, positive, int((~np.isnan(means)).sum()))
+
+
+def direction_verdict_groups(
+    mean: tuple[float, float],
+    sd: tuple[float, float],
+    n: tuple[int, int],
+    *,
+    positive: str = "A",
+    alpha: float = ALPHA_INTERVAL,
+) -> Verdict:
+    """The same rule when an article gives two groups and not the animals.
+
+    Each pair is (treated, control); `sd` is the standard deviation, not the
+    standard error. Equal variances are not assumed: the criterion is that of
+    Welch (1947, equation 25), with the degrees of freedom of his equation 26
+    in which the sample variances stand for the unknown ones.
+    """
+    _check_alpha(alpha)
+    if min(n) < MIN_ANIMALS:
+        raise ValueError(f"a group has fewer than {MIN_ANIMALS} animals")
+    if min(sd) < 0.0 or max(sd) == 0.0:
+        raise ValueError("standard deviations must be non-negative and not both zero")
+    squared = (sd[0] ** 2 / n[0], sd[1] ** 2 / n[1])
+    error = np.sqrt(sum(squared))
+    freedom = sum(squared) ** 2 / (
+        squared[0] ** 2 / (n[0] - 1) + squared[1] ** 2 / (n[1] - 1)
+    )
+    half = student.ppf(1 - alpha / 2, freedom) * error
+    centre = mean[0] - mean[1]
+    return _read_sign((float(centre - half), float(centre + half)), positive, sum(n))
+
+
+def _read_sign(interval: tuple[float, float], positive: str, n: int) -> Verdict:
     if positive not in ("A", "B"):
         raise ValueError("positive must be 'A' or 'B'")
     negative = "B" if positive == "A" else "A"
-    means = animal_means(difference, animals)[:, 0]
-    interval = _interval(means, alpha, "the difference")
     intervals = {"difference": interval}
-    n = int((~np.isnan(means)).sum())
     if interval[0] > 0.0:
         return Verdict(positive, "difference above zero", intervals, n)
     if interval[1] < 0.0:
