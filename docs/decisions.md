@@ -739,6 +739,7 @@ than twice its stated rate there.
 
 **Multiplicity.** Three tests return a verdict. The family-wise rate is 0.05,
 split by Bonferroni: every interval is two-sided at 1 - 0.05/3, that is 98.33%.
+(Superseded on the level of the intervals by decision 32: 98.75%.)
 
 **Measured error rates of the rule retained.** 10 000 synthetic data sets per
 condition, 3 to 40 animals, noise of 0.5, 1 and 2 times the control effect,
@@ -904,6 +905,127 @@ unlikely to support B. This is stated before the data are opened.
 Source added: Johnson NJ. J Am Stat Assoc 1978;73(363):536-544.
 doi:10.1080/01621459.1978.10480051 (record checked on Crossref; article not
 read).
+
+## 33. What is frozen when the data cannot be opened first (2026-12-28)
+
+Two items stood between the drafts and their freezing: the list of sessions of
+test 1, and the article of Minert and Devor for test 3. Neither can be had
+before the freeze. The first needs the data, which may not be opened before the
+predictions are committed. The second is behind a paywall.
+
+**Rules are frozen, not lists.** For an analysis of existing data, what can be
+fixed in advance is the rule that selects the observations, with the selection
+then reported in full (Weston et al. 2019; Van den Akker et al. 2021). The
+inclusion rules of test 1 are written in its prediction file. Every threshold in
+them is the one the source article applies to its own analyses, so that none is
+chosen here: a session with at least 12 trials of each type, a region with at
+least 13 units, a trial without movement from -50 to 400 ms, and missed trials
+dropped after two consecutive misses, from Steinmetz et al. (2019); sessions of
+at least 400 trials, first movement between 0.08 and 2 s, and regions of at
+least 5 well-isolated neurons per session and 20 in all, from the International
+Brain Laboratory (2025). The decoder is that of the latter article: logistic
+regression with an L1 penalty, balanced classes, nested five-fold
+cross-validation, ten runs. Two rules are chosen here: only trials with a
+stimulus on one side, and a floor of 5 missed trials on each side, one per
+fold. The first rule written asked for 12 on each side. The figures printed in
+the article (9,538 trials over 39 sessions; 10.1% and 29.8% of missed trials at
+high and low contrast) put it at 1 to 3 of the 11 recordings of the midbrain
+reticular nucleus at most, against 6 to 9 for 12 in all with 5 on each side.
+The rule was changed on 2026-12-29 on those figures, before any data, and the
+verdict under the first rule is reported beside the verdict of record.
+
+**The rule of test 3 is written for every shape the published data can take**:
+paired animals, two groups with a spread, values read from a figure, or no
+spread at all, which is inconclusive. The interval for two groups does not
+assume equal variances: it uses the criterion of Welch (1947, equation 25) with
+the degrees of freedom of his equation 26, the sample variances standing for
+the unknown ones. Welch proposes a slightly different estimate of those degrees
+of freedom (his equation 29); the form used here is the usual one and the one
+SciPy implements, against which `direction_verdict_groups` is checked. The prediction and its rule do not depend on the
+article; only the result does.
+
+**Test 5.** Its gain from temperature to current is a parameter of that test
+alone, for both models, and is counted apart (`TEST_5_ONLY`). Its link from the
+selector to reported pain is an auxiliary assumption, stated as one. Its
+brainstem mask is three nuclei of a published atlas, named in advance. It
+returns no verdict.
+
+**Test 2 loses a data set and gains a control.** The IBL task has no missed
+trial, so test 2 runs on Steinmetz et al. alone. That article reports that
+activity before the stimulus predicts whether the animal responds; a gain that
+fluctuates across trials would do the same in the brainstem, and model B as
+simulated has a constant gain and so cannot show it. Scores are therefore taken
+on activity minus its pre-stimulus baseline, and the baseline separation is
+reported apart. Checked by simulation on a model B whose gain is drawn per
+trial (s.d. 1, 3 and 10 pA around 60 pA, three seeds of 200 trials): the raw
+brainstem signal then separates detected from missed trials (AUC 0.38 to 0.43
+at 10 pA), and removing the baseline returns it to 0.50 exactly while leaving
+the separation of model A unchanged. That model B is an exploration, not a
+model of the repository.
+
+**Test 2 is weak for A, and says so.** The same simulation gives model A an AUC
+of 0.47 to 0.59 at 125 ms and above 0.74 only at 500 ms, and the mice move from
+125 ms. The movement-free window is kept because the model predicts an order
+and not absolute times, but an inconclusive result there is weak evidence
+against A. A reading up to each trial's movement onset is reported without a
+verdict.
+
+**Test 3 is not blind.** The abstract of Minert and Devor (2016) states the
+sign of the result, and it was read before the prediction was written; model A
+derives from the proposal of the same group. Test 3 is therefore a check that
+each model reproduces a published sign. It stays in the family of three tests
+for the level of the intervals, which is the conservative choice. The text of
+the article was read on 2026-12-29, after the rule was written and before the
+prediction file was committed; the doses of lesioned animals are in its
+figures, which are left unread until that commit.
+
+**What this does not settle.** The number of animals the rules of test 1 keep is
+unknown until the data are opened, and may be below three. The values of
+Minert and Devor are still to be read, and task 3 of this step, the extraction
+of the target values of the switch from their figures, stays open with them.
+
+Sources added: Edlow BL, Olchanyi M, Freeman HJ, et al. Sci Transl Med
+2024;16(745):eadj4303. doi:10.1126/scitranslmed.adj4303. Welch BL. Biometrika
+1947;34(1-2):28-35. doi:10.1093/biomet/34.1-2.28 (article read, section 4, equations 25 to 29).
+
+## 34. The table of Mysore and Knudsen does not fix the selector (2026-12-29)
+
+The supplementary table of Mysore and Knudsen (2012), Table S1, was obtained
+and read. It was expected to turn the reciprocal and divisive coefficients of
+the selector into values read from the literature (decision 16b and
+`predictions/parameter-budget.md`). It does not, for three reasons.
+
+1. **Not the same form of inhibition.** Their circuit has four coefficients:
+   d_in and r_in act inside the response function, on its half-saturation
+   (input division), d_out and r_out divide its output (their equations 3, 4, 6
+   and 7). The selector here divides the output only, in both lines. Its `r`
+   has the form of their r_out and its `lambda` that of their d_out. Their
+   switch-like, adaptive behaviour rests mainly on r_in, 0.84 in four panels
+   out of five, which has no counterpart here.
+2. **Not the same units.** Their coefficients multiply the activity of an
+   inhibitory unit that runs from 5 to 20 or 25 spikes per second (m and h of
+   the table); here they multiply the rate returned by equation 22 of Klatzmann
+   et al. for a current in pA.
+3. **Not one value.** The table gives the values behind five panels of their
+   figure 6: d_in 0.25 or 1.65, d_out 0.08 to 0.9, r_in 0.05 or 0.84, r_out
+   0.01 or 0.045. They are illustrations of a range of behaviours, not an
+   estimate.
+
+**Correction of decision 16b.** It says that lambda = 1 "lies inside the
+published range d_in in [0, 3]". The range is published (d_in in [0, 3] and
+d_out in [0, 0.24] were the ranges tested), but lambda has the form of d_out,
+not of d_in, and by reason 2 neither number can be compared with it. The
+sentence is withdrawn; the module says so.
+
+**Consequence.** `r` = 26.5 and `lambda` = 1 stay values chosen in this project
+against two published targets, and stay counted. Model A keeps five free
+parameters against three. Adopting their full circuit would add input division
+and seven numbers, and would break rule 1, one transfer function for both
+models; it is not done.
+
+Source: Mysore SP, Knudsen EI. Neuron 2012;73(1):193-205.
+doi:10.1016/j.neuron.2011.10.037, article and supplement (author manuscript in
+PubMed Central, PMC3263974), both read.
 
 ## The noise trap, and the guard now in place
 
