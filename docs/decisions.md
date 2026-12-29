@@ -1027,6 +1027,58 @@ Source: Mysore SP, Knudsen EI. Neuron 2012;73(1):193-205.
 doi:10.1016/j.neuron.2011.10.037, article and supplement (author manuscript in
 PubMed Central, PMC3263974), both read.
 
+## 35. What counts as a missed trial, decided after the data were opened (2026-12-29)
+
+The frozen file of test 1 describes a missed trial twice: "stimulus present, wheel
+not turned" in the confirmatory outcome, and "no wheel movement of any kind from -50
+to 400 ms around stimulus onset" in rule 2. On the data of Steinmetz et al. (2019)
+the two differ. Many trials are still for 400 ms and end with a registered turn
+later: 83 one-sided trials are still in the session of Hench on 2017-06-17, and 25
+of them have no registered response.
+
+Verdict of record: a missed trial is still from -50 to 400 ms and has no registered
+response (`trials.response_choice` equal to 0). Reasons:
+
+- It is the only reading that satisfies both sentences of the frozen file.
+- The test asks whether the brainstem carries the side of a stimulus the animal did
+  not act on. A trial answered after 400 ms was acted on.
+- It is the stricter reading. It keeps fewer trials and fewer animals, so choosing it
+  after seeing the counts cannot favour a verdict for either model.
+
+This choice was made on 2026-12-29 after the trial and neuron counts were seen. No
+decoding score under the reading of record existed then; the scores of two sessions
+under the other reading had already been printed. The other reading,
+stillness alone, is reported beside it in every result file as a secondary analysis
+without the status of a verdict.
+
+Consequence for test 1: the rule of record keeps 2 sessions from 2 animals with both
+the midbrain reticular nucleus and primary visual cortex, below the three animals
+the frozen rule requires. The confirmatory outcome is inconclusive on this data set,
+as the frozen file states for that case. The bound written before the data (6 to 9
+sessions) was too high: it did not count that primary visual cortex is recorded in
+only 6 of the 11 sessions with the nucleus.
+
+Also left open by the frozen files and set in `analysis/decoding.py` before any score
+was computed: penalties of 0.01, 0.1, 1, 10 and 100; fewer inner folds when a class
+has fewer than five training trials; one cross-validation run per permutation of the
+null; the default solver of scikit-learn 1.10 for the L1 penalty, because liblinear,
+used by the IBL article, is deprecated in that version; for test 2, labels permuted
+within stimulus condition.
+
+Two secondary readings announced by the frozen files were coded after the scores of
+the first run had been read, so their details are not blind. Neither carries a
+verdict. For the replication of test 1 on detected trials: the trial counts of rule 4
+(12 trials, 5 on each side) applied to detected trials. For the second reading of
+test 2: rates over the window of each trial, rescaled to the 125 ms of the first
+reading, and windows of missed trials drawn with seed 20261229.
+
+The arousal covariate named in both files (pupil or running) is the mean pupil area
+over the 200 ms before the stimulus, regressed out of the spike counts inside each
+training fold (`scripts/arousal_steinmetz.py`). Blinks are not removed, most sessions
+having no blink file. It was coded after the scores of the first run had been read and
+carries no verdict. Running is not used: missed trials have no wheel movement by
+construction.
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
