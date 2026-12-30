@@ -70,10 +70,10 @@ file states: the brainstem relays nociception in both.
 Alignment: the correlation between the anatomical image carried onto the
 template and the template is 0.71 to 0.88 (mean 0.81); the rigid correction
 between functional and anatomical image is 0 to 10.7 mm and 0.4 to 10.4
-degrees. The mask was looked at on the images of four participants, among
-them the two with the largest correction, and lies in the midbrain tegmentum
-in each. The signal of the mask was computed a second time for those four and
-is identical.
+degrees. The alignment was run a second time for every participant: the mask
+was looked at on the mean functional image, on three planes, and lies in the
+midbrain tegmentum in each of the 39; the signal of the mask is identical to
+that of the first run in each.
 
 ## The nuclei one by one
 
@@ -128,5 +128,5 @@ are in the output of the script and lead to the same reading.
 - The cortical side of the comparison rests on two regions chosen after the
   freeze and before the data, and one of them, the middle frontal gyrus, does
   not respond to the stimulus here.
-- The alignment was checked by eye on four participants and by one
-  correlation on all; no second method was run.
+- The alignment was checked by eye and by one correlation in every
+  participant; no second method of alignment was run.
