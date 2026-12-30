@@ -1,4 +1,4 @@
-"""Loading shared by the scripts of tests 4 to 7 (no experimental data).
+"""Loading shared by scripts of tests 2 to 7 (no experimental data).
 
 Consumes: data/derived/connectivity.npz, data/raw/spine_counts.csv
 """

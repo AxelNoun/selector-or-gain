@@ -19,9 +19,8 @@ Two translations of a lesion:
 Correction of 2026-12-22, verified by running this script: they are
 ALGEBRAICALLY IDENTICAL. nu_mv and Q_max_v appear only through their product, in
 the output v -> m and in its derivative; the sigmoid is not shifted, only
-scaled. The two tables below are therefore the same computation, and a 30%
-lesion gives Dv+ = 143.8% of control whichever translation is retained. An
-earlier comment stated the opposite.
+scaled. The two tables below are therefore the same computation, whichever
+translation is retained. An earlier comment stated the opposite.
 
 No external dependency: Python >= 3.8, standard library only.
 

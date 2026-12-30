@@ -10,12 +10,6 @@ Assumption: if the plateaus are long enough, the rise must flip at the first
             Plateaus that are too short report a threshold that is too high,
             the exit time diverging near a saddle-node bifurcation.
 
-Output observed on 2026-12-22: with 1500 s per plateau and a step of 0.02 mV,
-rise at 2.48 mV and descent at 1.44 mV, that is the first two levels beyond
-Dv+ = 2.4635 and below Dv- = 1.4503. Neither 6000 s per plateau nor an
-integration step ten times finer changes this result. At 300 s per plateau, the
-rise is reported at 2.52 mV, too high by 0.04 mV.
-
 Usage: python scripts/preparation/balayage_bascule.py
        Takes about ten minutes.
 """

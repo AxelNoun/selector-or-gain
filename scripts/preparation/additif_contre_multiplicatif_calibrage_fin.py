@@ -8,12 +8,6 @@ Assumption: the first run (additif_contre_multiplicatif.py) fitted the factor
             narrows the grid so that the comparison of the curves is not one
             between two different operating points.
 
-Output observed on 2026-12-22: factor 1.125, gap 5.0% at the reference; the two
-curves agree within 5 points between 200 and 350 pA, less than the binomial
-standard deviation of 6.5 points at sixty trials. The two forms are therefore
-indistinguishable by this measure, which refutes the argument first given for
-decision 12 of the repository.
-
 Usage: python scripts/preparation/additif_contre_multiplicatif_calibrage_fin.py
        Takes about seven minutes. Reuses additif_contre_multiplicatif.py, which
        has to be in the same folder.
