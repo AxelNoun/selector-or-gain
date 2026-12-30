@@ -1347,6 +1347,63 @@ difference. The series at the volume of the loss is above the target the authors
 for the loss in most participants, so the difference is also computed with that
 listed target as the dose at loss. Neither reading was planned.
 
+## 40. Test 5 on CoSpine: what is measured (2026-12-30)
+
+Test 5 is exploratory and returns no verdict. Its frozen file fixes the quantity, the
+variance of reported pain explained on held-out subjects by brainstem activity beyond
+frontal and insular activity, and the reverse, each with a Student interval over
+subjects at 98.75%, and the brainstem mask. It does not fix how activity is read from
+the images. What follows was set after the description of the data set, its table of
+participants, the events of two participants and the geometry of one image had been
+read, and before any image was analysed.
+
+Data: OpenNeuro ds005883, version 1.1.1, 39 adults. Each receives heat at one
+temperature of their own, about fifteen times, for 4 s, and rates pain intensity from
+0 to 10 after each stimulus. Temperature is constant within a participant, so "at
+equal temperature" is read as: within participants, across their trials.
+
+- Images: the preprocessed functional images of the brain that the data set provides
+  (distortion and physiological noise corrected by its authors), in the space of each
+  participant, 1.5 by 1.5 by 4 mm, one volume every 2.68 s. The images of the spinal
+  cord are not read.
+- Regions. Brainstem: the mask of the frozen file, the union of the
+  pedunculotegmental nucleus, the laterodorsal tegmental nucleus and the midbrain
+  reticular formation of version 2.0 of the Harvard Ascending Arousal Network Atlas.
+  Frontal: the middle frontal gyrus, and insular: the insular cortex, both sides, of
+  the Harvard-Oxford cortical atlas thresholded at 25%. The middle frontal gyrus is
+  taken because the frontal area the model reads for ignition, 9/46d, is dorsolateral.
+- From the atlas to the participant: the anatomical image is aligned to the template
+  of the atlases (MNI152, sixth generation, 2 mm) by an affine then a diffeomorphic
+  registration, and the mean functional image to the anatomical image by a rigid one,
+  all with DIPY and its default metrics (mutual information, then cross-correlation).
+  The masks are carried to the functional image by the inverse. A region counts in a
+  participant when it holds at least five voxels inside the image.
+- Activity of a trial: the mean signal of the region, in percent of its mean, is
+  regressed on one regressor per heat stimulus (4 s, convolved with the two-gamma
+  response of SPM), one for the rating periods, and a cosine drift with a cut-off of
+  128 s. The coefficient of a stimulus is the activity of that trial.
+- Statistic: ratings and activities are standardised within each participant. A
+  linear regression of the rating is fitted on the trials of all participants but
+  one, and its squared error is taken on the trials of the one left out, for three
+  sets of predictors: frontal and insular; brainstem; all three. For each participant
+  left out, the variance explained by the brainstem beyond the cortex is the error of
+  the cortical set minus that of the full set, over the variance of the ratings; the
+  variance explained by the cortex beyond the brainstem is the error of the brainstem
+  set minus that of the full set. Each comes with its Student interval at 98.75%.
+- Left out, and counted: a participant whose ratings do not vary, or who lacks a
+  region.
+- Beside the mask of record: each of the three nuclei alone and the other nuclei of
+  the atlas, one by one, as the frozen file asks; and the same statistic with the rank
+  of the trial added to every set, because ratings and signal can both drift with
+  repetition without one explaining the other.
+
+Limits known before any image is analysed. The slices are 4 mm thick and the nuclei
+of the mask a few millimetres across, so the signal of the mask is that of its
+surroundings as much as its own; the frozen file already says that the selector
+cannot be resolved from its neighbours. The alignment is not checked by a second
+method. With about fifteen trials per participant, a small share of variance is all
+that can be expected from any region.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.
