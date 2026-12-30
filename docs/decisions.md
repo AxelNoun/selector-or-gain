@@ -1404,6 +1404,31 @@ cannot be resolved from its neighbours. The alignment is not checked by a second
 method. With about fifteen trials per participant, a small share of variance is all
 that can be expected from any region.
 
+Added the same day, after the alignment had been run on one participant (sub-01)
+and its images looked at, and before the signal of any region had been read:
+
+- The anatomical image holds the neck down to the upper thorax, and an alignment
+  that starts from the centres of mass put the brainstem at the edge of the
+  functional image. The two images of a participant come from one session, so the
+  rigid search now starts from the coordinates of the scanner, and the anatomical
+  image is cut to the box of the functional image before it is aligned to the
+  template. With this, the mask of record falls in the midbrain tegmentum of that
+  participant on the three planes.
+- A voxel of the functional image belongs to a region when the region covers at
+  least half of it, the share being measured on 2 by 2 by 4 points inside the
+  voxel. A voxel is 9 mm3 and the laterodorsal tegmental nucleus of the atlas 34
+  mm3: this nucleus alone will not reach five voxels and is then reported as not
+  measured. The mask of record is carried as one region, the union being taken in
+  the template.
+- The regressors are read at the middle of each volume; the table of events gives
+  no slice timing.
+- Two descriptions are printed before the statistic, as checks of the chain and
+  not as tests: the mean response of each region to heat, and the correlation,
+  within participants, between its response and the rating. Two numbers of the
+  alignment are printed per participant: the correlation between the anatomical
+  image carried onto the template and the template, and the size of the rigid
+  correction between functional and anatomical image.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.
