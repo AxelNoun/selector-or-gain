@@ -11,7 +11,7 @@ Assumption: if the plateaus are long enough, the rise must flip at the first
             the exit time diverging near a saddle-node bifurcation.
 
 Usage: python scripts/preparation/balayage_bascule.py
-       Takes about ten minutes.
+       Takes tens of minutes.
 """
 
 import numpy as np
