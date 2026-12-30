@@ -1279,6 +1279,13 @@ beside the results; they are not recomputed.
 The link from a test to areas of the cortex is the article's and stays an
 interpretation, as the frozen file says.
 
+Added the same day, after the intervals had been read: the Student interval takes
+the mean change of the controls as known, although it is estimated on 30
+participants and enters every time of return. A percentile interval at the same
+level is therefore printed beside it, from 10,000 draws in which both groups are
+drawn again with replacement (seed in `scripts/test4_mashour.py`). It was not
+planned, it does not replace the interval set above, and it is the wider of the two.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.
