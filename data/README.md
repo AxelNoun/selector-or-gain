@@ -210,7 +210,9 @@ files hold no dose and no response (decision 39 of `docs/decisions.md`).
 ## CoSpine (OpenNeuro ds005883)
 
 - Source: version 1.1.1 of the data set,
-  [doi:10.18112/openneuro.ds005883.v1.1.1](https://doi.org/10.18112/openneuro.ds005883.v1.1.1).
+  [doi:10.18112/openneuro.ds005883.v1.1.1](https://doi.org/10.18112/openneuro.ds005883.v1.1.1),
+  described by Wei et al. 2025
+  ([doi:10.1038/s41597-025-05982-x](https://doi.org/10.1038/s41597-025-05982-x)).
 - License: CC0, read on the record on 2026-12-30.
 - Size: 36.2 GB, of which 7.1 GB are downloaded.
 

@@ -19,4 +19,6 @@
 - Comparison of detection rates under the settings of the authors' code.
 - Test 4 on the source data of Mashour et al. (2021).
 - Test 7 on the behavioural files of OpenNeuro ds006623.
+- Test 5 on the brain images of CoSpine (OpenNeuro ds005883), exploratory; optional
+  dependencies `imaging` (DIPY, NiBabel).
 - Python 3.12 is required: the pinned scikit-learn does not support 3.11.

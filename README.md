@@ -77,6 +77,7 @@ values read from a published figure.
 | 2, detected against missed trials before movement | Steinmetz et al. 2019 | inconclusive: the positive control is not detected |
 | 3, lesion of the switch and anaesthetic dose | Minert and Devor 2016, Figure 4C | for A, on values read from a figure |
 | 4, order of recovery after anaesthesia, no verdict by design | Mashour et al. 2021 | executive function does not return after the simple functions, which both models allow |
+| 5, reported pain against brainstem and cortical activity, exploratory | CoSpine, OpenNeuro ds005883 | on participants held out, neither the brainstem mask nor the frontal and insular cortex explains variance of the ratings beyond the other; both intervals contain zero; no verdict |
 | 7, transition under propofol, calibration | Huang et al. 2026, OpenNeuro ds006623 | the response returns at a lower modelled dose than the one at which it was lost, in 20 of 20 participants; neither model of record has both the loss and the asymmetry; no verdict |
 | 6, response to cortical stimulation, calibration | Claar et al. 2023, DANDI 000458 | the late response is in the data, awake and reduced under isoflurane; neither model reproduces it; no verdict |
 
@@ -149,9 +150,19 @@ python scripts/test7_huang.py
 The download is 8.9 MB in 1759 small files and takes about ten minutes; no image
 is fetched.
 
+```
+python -m pip install -e ".[imaging]"
+python data/download_ds005883.py
+python data/download_test5_atlases.py
+python scripts/test5_cospine.py
+```
+
+The downloads are 7.1 GB and 74 MB. The script aligns the atlases to each of the 39
+participants, about half an hour with four processes, and keeps 1 MB in
+`data/derived/`; a participant already done is not aligned again.
+
 ## Not done yet
 
-- Test 5 (pain without ignition): prediction frozen, not run yet.
 - Test 7 on OpenNeuro ds003171, the second data set its frozen file names: the
   files hold no dose and no response, and the images are not analysed.
 
@@ -175,6 +186,8 @@ Tests that need the data files are skipped when these files are missing.
 - Claar LD, Rembado I, Kuyat JR, Russo S, Marks LC, Olsen SR, Koch C (2023).
   Cortico-thalamo-cortical interactions modulate electrically evoked EEG
   responses in mice. eLife 12: RP84630. doi:10.7554/eLife.84630
+- Edlow B, Kinney H (2023). Harvard Ascending Arousal Network Atlas, version
+  2.0. Dryad. doi:10.5061/dryad.zw3r228d2
 - Huang Z, Tarnal V, Fotiadis P, Vlisides PE, Janke EL, Puglia M, McKinney AM,
   Jang H, Dai R, Picton P, Mashour GA, Hudetz AG (2026). An open fMRI resource
   for studying human brain function and covert consciousness under anesthesia.
@@ -192,6 +205,9 @@ Tests that need the data files are skipped when these files are missing.
 - Steinmetz NA, Zatka-Haas P, Carandini M, Harris KD (2019). Distributed coding
   of choice, action, and engagement across the mouse brain. Nature 576: 266-273.
   doi:10.1038/s41586-019-1787-x
+- Wei Z, Lin X, Zhang L, Guo L, Liu J, Hu L, Liu Y, Kong Y (2025). CoSpine open
+  access simultaneous cortico-spinal fMRI database of thermal pain and motor
+  tasks. Sci Data 12: 1696. doi:10.1038/s41597-025-05982-x
 - Klatzmann U, Froudist-Walsh S, Bliss DP, Theodoni P, Mejías J, Niu M,
   Rapan L, Palomero-Gallagher N, Sergent C, Dehaene S, Wang XJ (2025). A
   dynamic bifurcation mechanism explains cortex-wide neural correlates of
