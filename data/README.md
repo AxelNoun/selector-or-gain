@@ -160,6 +160,28 @@ if the spike count of a unit differs from the table.
   and the SHA-256 of what was written; in two independent runs its own SHA-256 is
   `113507b8ac88765c9c97b42bd7606f616769ea05f4393ce2dc8a769667310206`
 
+## Mashour et al. 2021
+
+- Source: the source data of Figures 2 and 3 of Mashour et al. 2021, eLife 10:e59525
+  ([doi:10.7554/eLife.59525](https://doi.org/10.7554/eLife.59525)), version 2.
+- License: CC BY 4.0, read on the article page on 2026-12-30.
+- Size: two archives, 14 kB and 20 kB, one table each.
+- SHA-256:
+  - `elife-59525-fig2-data1-v2.zip`:
+    `2bec001c9edd2bdd9ef57ef6b853ac7cdc52b6fe2d09fdfb05105ace4a1dc1d8`
+  - `elife-59525-fig3-data1-v2.zip`:
+    `d9e6d2313823067ad391f7582a8104ae6bacfa92ac477517babadd83cd556bb6`
+
+      python data/download_mashour_2021.py
+
+  downloads both to `data/raw/mashour_2021/` and checks their size and checksum.
+  They are read as published and not unpacked.
+
+Content, checked on the files: 60 participants in two groups of 30, coded 0 and 1
+without a legend, a baseline and seven sessions from 0 to 3 h, six tests, no missing
+cell. Accuracy is in the table of Figure 2 and speed in that of Figure 3, both
+standardised by the authors.
+
 ## Hierarchy and spine counts
 
 - The hierarchy of the 40 areas is also published on BALSA, study
