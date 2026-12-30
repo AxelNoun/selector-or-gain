@@ -181,9 +181,13 @@ than a budget to be shared.
 Reason: a comparison has to isolate the one thing that differs. Equalising the total
 current instead would hand the marked population twice what it receives under B, and
 the difference measured would be one of dose. This was checked before any of this was
-written: at equal totals, the marked population gains between 2.1 and 20.0 Hz, and the
-difference survives at equal amplitude per population, so the effect is not a dose
-effect. The preparation scripts hold the measurement.
+written. At equal totals, 70 pA per population for B and 140 pA on one for A, the
+marked population fires at 36.61 Hz under A against 11.65 Hz under B
+(`scripts/preparation/divergence_a_b.py`). At equal amplitude per population it still
+gains between 2.1 and 20.0 Hz over doses of 40 to 140 pA
+(`scripts/preparation/divergence_controle.py`), so the effect is not a dose effect.
+Corrected on 2026-12-30: this entry first gave the range of 2.1 to 20.0 Hz to the
+comparison at equal totals; it is that of the comparison at equal amplitude.
 
 ## 14. No switch, no marking (2026-12-22)
 
