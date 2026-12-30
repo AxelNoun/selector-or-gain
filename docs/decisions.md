@@ -1439,6 +1439,17 @@ by the number of slices dropped, with no difference at all. The same rule gives 
 matrix of sub-37 from the header of its unprocessed image, which is downloaded for
 this. No file of the data set is changed.
 
+Added on 2026-12-31, after the result of test 5 was known. The alignment was run
+again for every participant and the mask of record looked at on the three planes of
+each: it lies in the midbrain tegmentum in the 39. A second alignment, with ANTs, was
+then added as a check (`scripts/test5_cospine_ants.py`), not as a second test: the
+result of record stays that of the alignment set before the data. ANTs also misplaced
+the regions in four participants while the anatomical image held the neck, and is run
+on the image cut to the box of the functional image, 15 mm wider. It repeats itself
+only with its seed set and on one thread. ANTsPy 0.6.3 asks for a SciPy older than
+the one pinned here, so it is run in an environment of its own and is not a
+dependency of the project.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.
