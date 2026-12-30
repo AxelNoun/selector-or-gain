@@ -1079,6 +1079,126 @@ having no blink file. It was coded after the scores of the first run had been re
 carries no verdict. Running is not used: missed trials have no wheel movement by
 construction.
 
+## 36. The replication of test 1 on the IBL data: what the frozen file leaves open (2026-12-29)
+
+The frozen file of test 1 fixes the rules of the replication on the IBL Brain-Wide Map:
+sessions of at least 400 trials, first movement between 0.08 and 2 s, regions with at
+least 5 well-isolated neurons in the session and 20 over all sessions, side of the
+stimulus on detected trials, window from 0 to 125 ms, first movement at 125 ms or
+later, null of 200 pseudo-sessions. The points below are not in it. All were set on
+2026-12-29, after the tables of units and trials had been read and counted and before
+any decoding score of this data set existed. The replication is not confirmatory and
+carries no verdict of record.
+
+- Tables. The units and trials are those of the aggregate `2023_Q4_IBL_et_al_BWM_2`,
+  the only one the public bucket serves without an account (459 sessions, 699 probes,
+  139 animals). The later tables named by the code of the article are not served there.
+  The table of trials has the MD5 that code expects; the table of units does not, so
+  the unit counts are those of the 2023 sorting and can differ from the article.
+- Well-isolated neuron: a unit that passes the three quality metrics of the release
+  (`label` equal to 1), the definition of the article.
+- Region: the acronym of the Allen atlas carried by the table. The tegmental nuclei
+  have no subdivision there. For the control the layers of primary visual cortex
+  (VISp1 to VISp6b) are merged; VISpm, VISpl and VISpor are other areas.
+- "20 over all sessions" is read as 20 well-isolated neurons summed over the sessions
+  that have at least 5.
+- Detected trial: stimulus contrast above zero, correct choice, and the first-movement
+  bounds of the frozen file. Trials at zero contrast have no stimulus to detect.
+- Trial floor: 12 detected trials with at least 5 on each side, as for the detected
+  trials of Steinmetz et al. (decision 35). No session falls below it.
+- Pseudo-sessions: 90 trials at a probability of 0.5, then blocks at 0.2 or 0.8, the
+  first drawn at random, with lengths from an exponential of scale 60 truncated to the
+  open range 20 to 100 (IBL et al. 2021, eLife 10:e63711, and the function
+  `generate_pseudo_blocks` of the laboratory's library, read on 2026-12-29). The side
+  of each trial is drawn from the block probability. A pseudo-session covers every
+  trial of the session and is then cut to the detected trials. Contrast is not drawn:
+  the label is the side alone, and the generative process draws it independently. A
+  pseudo-session with fewer than 5 detected trials on one side cannot be
+  cross-validated and is drawn again; the number of redraws is reported.
+- One stream of pseudo-sessions per session, seeded by 20261229 and the rank of the
+  session, shared by the regions of that session.
+- Control: primary visual cortex is read only in the animals that have the midbrain
+  reticular nucleus, since the rule pairs the two within animal.
+- Units are matched to the spike files by their identifier, not by the column
+  `cluster_id` of the table. In a spike file a unit carries the number of its row in
+  the file of identifiers of the sorting. On 620 of the 699 probes of the table
+  `cluster_id` is that row. On the other 79 it is the column of the same name of the
+  table of metrics of the sorting, whose numbers rise with the row but skip values; the
+  spike counts of that table, taken by row, are those of the aggregate on all 79. On
+  the 34 of these probes that test 1 reads, the row gives back the published spike
+  count of each of the 20,506 units and `cluster_id` of 23
+  (`data/check_ibl_cluster_numbers.py --spikes`, run on 2026-12-30). The download
+  script checks the spike count of every unit it keeps and stops on a difference, so
+  no score depends on `cluster_id`.
+  One probe is described by a dated revision of the sorting and not by the first one;
+  the script takes, for each probe, the sorting whose identifiers are those of the table.
+- The spike files of a probe are deleted once the counts of its kept units are
+  written (`data/download_ibl.py`): together they exceed the free disk. Each is checked
+  against the MD5 of the release before it is read.
+- The parabrachial nucleus is counted for coverage only. No frozen file names it.
+- Movement: the frozen bound, first movement at 125 ms or later, is the only control.
+  On detected trials the side of the stimulus is the side of the coming turn, so the
+  score does not separate a sensory signal from the preparation of the movement.
+  Missed trials are too few in this task to repeat the confirmatory outcome: 901
+  trials with a stimulus and no choice over 459 sessions.
+
+## 37. Test 6 on DANDI 000458: what is measured, set before any file was opened (2026-12-29)
+
+Test 6 is a calibration test and its frozen file states the outcome for the models:
+neither gives a late response to a 20 ms pulse, and model A gives none below about
+100 ms. The frozen file fixes no rule for the data. The data are therefore used for
+one question only: is the response the models must reproduce present in the
+recordings (a late, widespread response when awake, gone under isoflurane, with the
+early response preserved)? No verdict between A and B is drawn.
+
+Set on 2026-12-29 from the metadata of the archive and the text of Claar et al.
+(2023, eLife 12:RP84630), before any file was opened:
+
+- Sessions: the six whose file holds the EEG and no Neuropixels data (no "Units" and no
+  "LFP" among the measured variables of the asset), 3.49 GB of 361.5 GB. The measure is
+  taken on the EEG, which every session has; the other eighteen files weigh 11.7 to
+  27.3 GB each. This is a choice of convenience on file size, declared as such. The
+  article reports that the late component depends on the depth of the stimulation;
+  the depth of these six sessions is read from the files and reported.
+- Trials: electrical stimulation, at the highest current of the session, in the awake
+  epoch and in the epoch of maintained isoflurane. The other currents are reported
+  beside it. Awake trials are not split by running.
+- Signal: for each electrode, the mean over trials of the EEG from -2 to 2 s around
+  the pulse, each trial referred to its own mean over the 2 s before the pulse. As in
+  the article, the samples from 0 to 2 ms are replaced by those from -2 to 0 ms, and
+  the global field power is the standard deviation across electrodes at each sample,
+  expressed in standard deviations of its values over the 2 s before the pulse.
+- Windows: early, 2 to 50 ms, around the first peak the article places near 25 ms;
+  late, 200 to 500 ms, the window of the frozen file; and 150 to 300 ms, the window
+  in which the article places the rebound, reported beside the late one because the
+  article puts the second peak near 180 ms, before the frozen window opens.
+- Statistic: the mean of the standardised global field power in each window, one
+  value per session and state. A response counts as present in a session above 3, the
+  threshold of the article. Across animals: Student interval at 98.75% (decision 32)
+  of the awake value, of the isoflurane value and of their difference.
+- Spatial extent: the number of electrodes whose root mean square over the window
+  exceeds three times their root mean square over the 2 s before the pulse.
+
+Amended the same day, after the tables of trials of the first files had been read and
+before any EEG sample was: the six files without Neuropixels data were downloaded
+whole (3.49 GB), and the first ones opened stimulate the superficial layers, where the
+article reports no late component. A choice by file size would therefore have picked
+sessions in which the response is not expected. The choice of sessions is replaced:
+
+- All 24 sessions are read, over HTTP, without downloading the files: the tables of
+  trials and electrodes, and the EEG from -2 to 2 s around each electrical pulse
+  (`data/download_dandi_000458.py`). The six whole files are no longer used.
+- Reference reading: stimulation of the deep layers, the condition in which the article
+  describes the late response. Stimulation of the superficial layers is reported
+  beside it. Depth and target are read from the table of trials of each session.
+- Trials flagged invalid by the data set are left out. An animal with two sessions
+  counts once, by the mean of its sessions.
+- A pulse is placed at the first EEG sample at or after the start of its trial. A
+  trial is left out when its 4 s run off the recording or across a pause in it; one
+  session holds a pause of 102 s, found when its sampling rate came out wrong.
+- Awake trials on which the animal is not running are reported beside all awake
+  trials, the article finding the late component reduced during running.
+
 ## The noise trap, and the guard now in place
 
 A measurement made earlier in the same session was wrong and had to be redone.
