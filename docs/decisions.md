@@ -1143,6 +1143,22 @@ carries no verdict of record.
   trials with a stimulus and no choice over 459 sessions.
 
 ## 37. Test 6 on DANDI 000458: what is measured, set before any file was opened (2026-12-29)
+Added on 2026-12-30, after the scores of the replication had been read: the arousal
+covariate the frozen file names (`scripts/arousal_ibl.py`), as a secondary analysis
+without a verdict.
+
+- Arousal is the pupil diameter of the left camera, the smoothed column of the
+  release, in the file the cache marks as the default revision, averaged over the
+  200 ms before the stimulus: the window used on Steinmetz et al. The mouse does not
+  run in this task, so running is not an alternative.
+- The release leaves the smoothed diameter empty where its own quality criterion
+  fails. Those frames are not replaced by the raw diameter. A detected trial without
+  a diameter is left out, and a session enters when the trials that remain pass the
+  floor above; 7 of the 115 sessions have no pupil file. The numbers left out are
+  reported.
+- The diameter is regressed out of the spike counts inside each training fold, and
+  the pseudo-sessions are those of the replication, cut to the trials kept.
+
 
 Test 6 is a calibration test and its frozen file states the outcome for the models:
 neither gives a late response to a 20 ms pulse, and model A gives none below about
