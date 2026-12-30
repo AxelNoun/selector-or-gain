@@ -254,7 +254,7 @@ number does not transfer as it stands.
 
 ## 16b. The divisive coefficient is not a free scale, and the budget is open
 
-The preparation report expected the divisive coefficient `lambda` to be fixable
+The initial plan expected the divisive coefficient `lambda` to be fixable
 from Wong and Wang, which would have kept it out of the budget. That cannot be
 done: their J_N,12 = 0.0264 nA multiplies a dimensionless synaptic variable in a
 subtractive term, and a divisive term takes a dimensionless coefficient.
@@ -278,7 +278,7 @@ coefficients being fitted within those bounds.
 **Consequence for the parameter count, left open at this point.** Counting
 `lambda` as free puts model A at four free parameters, beta, h_tag, r and
 lambda, against two for model B, rather than the three against two the
-preparation report projected. The honest way out is the one that report already
+initial plan projected. The honest way out is the one that plan already
 proposed: give B the third parameter it wants anyway, a multiplicative factor on
 the GABA_A conductance, rather than crippling A. What must not happen is
 announcing an equality that the code does not hold. `predictions/parameter-budget.md`
@@ -350,8 +350,7 @@ there the cortex has already chosen and the brainstem only copies it.
 So the discriminating observable is **the amplification of a small asymmetry near
 the perceptual threshold**, not selectivity under a frankly ambiguous stimulus,
 which distinguishes nothing. `predictions/test-1-*.md` is to be written on that
-window, with the intensity range stated, and the earlier divergence report
-carries an addendum saying the same.
+window, with the intensity range stated.
 
 This is also the sharpest statement of what could falsify model A: if a measured
 brainstem signal carries no content information in that window, A is wrong there,
@@ -1269,7 +1268,7 @@ finer integration step changes that. Held for only 300 s, the same sweep reports
 2.52 mV, too high by 0.04 mV, and with a coarser step of 0.1 mV the error becomes a
 whole level. Bistability is therefore tested directly in the suite, by showing that
 the two states coexist at one drive, which costs seconds rather than minutes; the
-sweep itself is kept as a preparation script.
+sweep itself is kept in `scripts/preparation/balayage_bascule.py`.
 
 For the predictions: close to the threshold the model takes minutes to switch, with
 no change in the end state. Any prediction about the duration of induction has to

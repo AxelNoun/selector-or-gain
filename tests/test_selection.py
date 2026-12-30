@@ -27,7 +27,7 @@ needs_data = pytest.mark.skipif(
 )
 
 # Marking amplitude, in pA per population. The usable window was measured over 60
-# trials at 250 pA of stimulus (`fenetre_amplitude.py` in the preparation folder):
+# trials at 250 pA of stimulus (`scripts/preparation/fenetre_amplitude.py`):
 # model A detects on 5% of trials at 40 pA, 47% at 50, 88% at 55 and 92% at 60, and
 # somewhere between 60 and 70 pA it starts igniting the cortex with no stimulus at
 # all. Only below that does the marking select rather than switch the cortex on, and
@@ -105,8 +105,8 @@ def test_model_a_selects_where_model_b_cannot():
     under exchange of its two selective populations, so model B leaves them
     strictly equal; model A breaks the tie. The statistical version of this
     comparison, with noise and two hundred trials per condition, is in the
-    preparation scripts, not here: it takes minutes and its outcome under B is a
-    coin toss, which does not belong in a test suite.
+    scripts of `scripts/preparation/`, not here: it takes minutes and its outcome
+    under B is a coin toss, which does not belong in a test suite.
     """
     connectivity = load_connectivity(CONNECTIVITY)
     cortex = Cortex(

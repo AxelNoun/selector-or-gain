@@ -33,7 +33,7 @@ a displacement ratio of 0.03, and `displacement_ratio` here reproduces it.
 
 Units. `v` is a current in pA, as everywhere else in this repository, and f
 returns a rate in Hz. `r` and `lambda` are dimensionless, which is a departure
-from the plan written in the preparation report: it recommended taking lambda
+from the initial plan, which recommended taking lambda
 from J_N,12 = 0.0264 nA of Wong and Wang to keep it out of the parameter budget,
 but that coefficient multiplies a dimensionless synaptic variable in a
 *subtractive* term, and cannot be carried over to a *divisive* one.

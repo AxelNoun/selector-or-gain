@@ -1,8 +1,9 @@
 """The ascending limb, and the window in which model A has anything to add.
 
-The measurements quoted here were taken by `voie_montante.py` in the preparation
-folder, which prints the whole table; the two cases kept here are the ones that
-carry the argument, and they are recomputed rather than asserted from the text.
+The measurements quoted here were taken by
+`scripts/preparation/voie_montante.py`, which prints the whole table; the two
+cases kept here are the ones that carry the argument, and they are recomputed
+rather than asserted from the text.
 """
 
 from pathlib import Path

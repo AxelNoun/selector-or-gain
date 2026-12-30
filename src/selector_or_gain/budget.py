@@ -1,8 +1,8 @@
 """Free parameters of the two models, declared once so a test can count them.
 
 The repository must not be able to claim a parameter count that the code does
-not hold, which is what happened to the projected "three against two" of the
-preparation report. Every entry here names where the number comes from, and
+not hold, which is what happened to the "three against two" projected at the
+start. Every entry here names where the number comes from, and
 `predictions/parameter-budget.md` is checked against this module by
 `tests/test_budget.py`, so the document and the code cannot drift apart.
 
