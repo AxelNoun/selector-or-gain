@@ -157,7 +157,7 @@ if the spike count of a unit differs from the table.
   `data/derived/dandi_000458/`. The size of each asset is checked; the published
   checksum of a file cannot be, since the file is not read whole.
   `data/derived/dandi_000458/manifest.tsv` lists the bytes fetched from each file
-  and the SHA-256 of what was written; in the run reported here its own SHA-256 is
+  and the SHA-256 of what was written; in two independent runs its own SHA-256 is
   `113507b8ac88765c9c97b42bd7606f616769ea05f4393ce2dc8a769667310206`
 
 ## Hierarchy and spine counts
