@@ -118,7 +118,9 @@ scores of single sessions above are descriptive and carry no test.
 Date: 2026-12-29. Not confirmatory, and not blind: the article of the data set
 already reports the side of the stimulus in the midbrain reticular nucleus.
 Commands: `python data/download_ibl.py`, then `python scripts/ibl_inclusion.py`
-and `python scripts/test1_ibl.py [jobs]`.
+and `python scripts/test1_ibl.py [jobs]`; for the arousal covariate, added on
+2026-12-30, `python data/download_ibl_pupil.py` and
+`python scripts/arousal_ibl.py [jobs]`.
 Data: IBL Brain-Wide Map, public bucket described at
 https://registry.opendata.aws/ibl-brain-wide-map, CC-BY 4.0; tables of the
 aggregate `2023_Q4_IBL_et_al_BWM_2`; 134 probes and 19.42 GB of spike files read.
@@ -172,6 +174,45 @@ half of the visual cortex 0.010 to 0.128. The rule returns "for A" at shares
 0.25, 0.5 and 0.75 (differences 0.032 to 0.137 and -0.015 to 0.121). This is
 not a verdict of record: the frozen file gives the replication no such status.
 
+### Arousal as a covariate
+
+Secondary analysis without a verdict, coded after the scores above had been
+read; its choices are at the end of decision 36. Arousal: pupil diameter of the
+left camera, smoothed column of the release, averaged over the 200 ms before the
+stimulus and regressed out of the spike counts inside each training fold. Same
+pseudo-sessions as above. The release leaves the diameter empty where its own
+quality criterion fails; a detected trial without a diameter is left out.
+
+Of the 159 scores above, 143 are computed again. 12 are left out because the
+session has no pupil file (7 sessions) and 4 because too few trials keep a
+diameter. In the 79 sessions kept for the midbrain reticular nucleus, 890
+detected trials have no diameter. Pupil diameter alone, as the area under the
+ROC curve for the side of the stimulus in those sessions: mean 0.490, from
+0.311 to 0.624.
+
+| Region | Sessions / animals | Interval of the score with the covariate | Interval of the change from the score without it |
+| --- | --- | --- | --- |
+| Midbrain reticular nucleus | 79 / 56 | 0.052 to 0.111 | -0.007 to 0.005 |
+| Primary visual cortex | 24 / 18 | -0.009 to 0.116 | -0.019 to 0.008 |
+| Pedunculopontine nucleus | 10 / 8 | -0.005 to 0.143 | -0.020 to 0.012 |
+| Laterodorsal tegmental nucleus | 2 / 2 | none, two animals | none, two animals |
+| Cuneiform nucleus | 4 / 4 | -0.155 to 0.225 | -0.024 to 0.046 |
+| Pontine reticular nucleus, rostral | 17 / 10 | 0.025 to 0.132 | -0.013 to 0.017 |
+| Pontine reticular nucleus, caudal | 7 / 6 | 0.002 to 0.216 | -0.007 to 0.023 |
+
+The change is the score with the covariate minus the score above for the same
+session, which was computed on all its detected trials. No interval of the
+change excludes zero. The score of each session is in
+`results/arousal_ibl_scores.tsv`.
+
+The rule of the test on the 17 animals left with both regions: reticular nucleus
+0.058 to 0.179, visual cortex -0.014 to 0.119. The interval of the control
+includes zero, so the rule returns "inconclusive" at the three shares. The
+scores without the covariate give the same answer on these sessions (reticular
+nucleus 0.054 to 0.174, visual cortex -0.013 to 0.131): the "for A" reported
+above on 22 animals is lost with the sessions that have no usable diameter, not
+with the covariate.
+
 ### What the replication shows and does not show
 
 On detected trials the side of the stimulus is read from the midbrain reticular
@@ -184,5 +225,8 @@ the side of the coming turn, and the only control of movement is the bound of
 125 ms on its onset. The pseudo-sessions remove what the block structure of the
 task predicts, not the preparation of the turn. The confirmatory outcome, on
 missed trials, cannot be repeated here: 901 trials with a stimulus and no
-choice over 459 sessions. The arousal covariate was not computed. The verdict
-of test 1 stays inconclusive.
+choice over 459 sessions. Pupil diameter before the stimulus does not account
+for the score of the midbrain reticular nucleus, in the 56 animals where it
+could be tested; the pedunculopontine interval no longer excludes zero on the
+8 animals left. The rule of the test is not robust to the loss of five animals
+with both regions. The verdict of test 1 stays inconclusive.
