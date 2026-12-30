@@ -97,7 +97,10 @@ python scripts/figure_detection_curve.py
 
 writes the detection curve to `results/` (1 to 2 minutes with four processes).
 `python scripts/sensitivity_detection.py` regenerates the rates quoted in
-`docs/decisions.md`.
+`docs/decisions.md`. `python scripts/detection_code_settings.py VARIANT.npz`
+regenerates the comparison with the settings of the authors' code quoted there
+(about 3 minutes with six processes); its header gives the command that builds
+the connectivity variant.
 
 ## Reproducing the tests
 
