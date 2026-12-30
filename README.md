@@ -80,7 +80,7 @@ values read from a published figure.
 
 ## Installation
 
-Python 3.11 or later. Dependencies are pinned in `pyproject.toml`.
+Python 3.12 or later. Dependencies are pinned in `pyproject.toml`.
 
 ```
 python -m pip install -e ".[dev]"
