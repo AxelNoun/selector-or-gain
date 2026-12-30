@@ -1224,6 +1224,61 @@ sessions in which the response is not expected. The choice of sessions is replac
 - Awake trials on which the animal is not running are reported beside all awake
   trials, the article finding the late component reduced during running.
 
+## 38. Test 4 on the source data of Mashour et al.: what is measured (2026-12-30)
+
+The frozen file of test 4 names the measure, the order in which simple and executive
+functions return, and no way of computing it. It states that the two models agree, so
+no verdict between A and B is drawn (tests 4 to 7 return none). What follows was set
+after the article had been read (Mashour et al. 2021, eLife 10:e59525) and after the
+two tables had been opened for their structure only: column names, group sizes,
+testing times, missing cells, and the rows of the first testing time as they print at
+the head of the file. No time course had been read.
+
+Data: the source data of Figure 2 (accuracy) and of Figure 3 (speed), both
+standardised by the authors. Each holds 60 participants in two groups of 30, a
+baseline and seven testing times from 0 to 3 h after the return of consciousness, for
+six tests, with no missing cell.
+
+- Group: the tables code the group as 0 or 1 without a legend. The anaesthetised
+  group is taken to be the one whose mean change from baseline at time 0, over the
+  twelve series, is the lower. Higher is taken to mean better for accuracy and for
+  speed, the article reporting a drop of both at the return of consciousness. The
+  script stops if the anaesthetised group is not below its baseline at time 0 in every
+  series.
+- Deficit: for a participant, a test and a time, the score minus the participant's
+  baseline, minus the mean of the same change in the control group at the same time.
+  The control group is there to remove the learning that comes with repeated testing,
+  which is the use the article makes of it.
+- Time of return: the first testing time at which the deficit of the participant is
+  zero or above. A participant who has not returned at 3 h is counted as such and
+  enters the differences at 3.5 h, the time the next session would have had, which is
+  a lower bound. Accuracy and speed are kept apart, as in the article.
+- Executive function: Abstract Matching, the test the article calls a test of
+  executive function and on which it placed its own hypothesis. Simple functions:
+  Motor Praxis (sensorimotor speed) and the Psychomotor Vigilance Test (reaction time).
+  The Fractal 2-Back, a test of working memory the article ties to the dorsolateral
+  prefrontal cortex, is reported beside Abstract Matching without the same status. The
+  two other tests are reported in the tables only.
+- Statistic: the difference of the times of return within each anaesthetised
+  participant, Abstract Matching minus each simple test, on accuracy and on speed,
+  that is four differences. For each, the Student interval at 98.75% of its mean
+  (decision 32), which keeps the four together at 5%, and the numbers of participants
+  in whom Abstract Matching returns earlier, at the same session and later, with the
+  two-sided sign test on the untied ones, the times being few and bounded.
+- Reading against the frozen rule: executive functions return after simple ones when
+  an interval lies wholly above zero. Otherwise the result is the one the frozen file
+  calls compatible with both models.
+
+The article fits a damped exponential in a non-linear mixed model and draws the
+times of return from its posterior. That analysis is not repeated: under that model a
+time of return does not exist when the fitted curve does not come back to baseline,
+which the article reports for most draws of two series, and the first session at or
+above the controls needs no model. The probabilities the article prints are quoted
+beside the results; they are not recomputed.
+
+The link from a test to areas of the cortex is the article's and stays an
+interpretation, as the frozen file says.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.
