@@ -1297,11 +1297,21 @@ Not reproduced:
 - The detection rate levels off at 0.63. The article reports about 80% for its strong
   stimulus (Figure 2B), without giving its intensity in the legend. Decisions 3, 5
   and 7 each change this plateau by a comparable amount, so the cause cannot be
-  identified from the published information.
+  established from the published information. The settings of the authors' code taken
+  together are the closest found so far: divided spine counts, unrounded local
+  coupling, a 252.03 pA threshold and the connectivity options below. With them the
+  rate is 0.21 [0.19, 0.23] at 200 pA and 0.76 [0.73, 0.78] at 500 pA, against 0.08
+  [0.07, 0.10] and 0.68 [0.65, 0.70] with the settings used here (1200 trials each,
+  G_I from the code in both; `scripts/detection_code_settings.py`). Figure 2B quotes
+  about 20% and 80%. This comparison was
+  made after seeing the gap, and the two intensities are a guess: the authors have been
+  asked for them. S. Froudist-Walsh advised following the code where it differs from
+  the article (email, 2026-12-22). The settings here are unchanged until they reply.
 - The article reports hit trials at approximately 40 Hz in the late frontoparietal
   network. Here hits settle near 30 Hz in 9/46d. Over 49 hits at 500 pA, 15 of the 40
   areas stay above 15 Hz, with a median of 29.4 Hz and a maximum of 44.1 Hz (OPRO).
 
 Using pooled counts, a logit link and no SUB or PIR in `data/build_connectivity.py`,
-which matches the connectivity file of the authors, leaves the plateau unchanged: no
+which matches the connectivity file of the authors, leaves the plateau unchanged when
+it is the only change: no
 rate moves by more than 0.01.
