@@ -1,7 +1,8 @@
 # Modelling decisions
 
 "The article" is Klatzmann et al. (2025), doi:10.1016/j.celrep.2025.115372. "The
-authors' code" is `ulyssek/atoum` on GitHub, commit `8cff5b8`, which has no license:
+authors' code" is `ulyssek/atoum` on GitHub, commit `8cff5b8`, which has no license
+file (terms given later by email: see `data/README.md`):
 it was read and run for comparison, and none of it is copied here.
 
 Rule: the article prevails. The authors' code fills what the article leaves out, and

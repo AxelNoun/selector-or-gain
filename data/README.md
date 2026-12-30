@@ -67,7 +67,7 @@ default:
 
 ### Comparison with the matrices used by Klatzmann et al.
 
-The authors' code (`ulyssek/atoum` on GitHub, commit `8cff5b8`, no license) includes
+The authors' code (`ulyssek/atoum` on GitHub, commit `8cff5b8`, no license file) includes
 a processed 40-area file. It was read for comparison only and nothing was copied.
 
 | | FLN | w | SLN | Hierarchy |
@@ -184,6 +184,13 @@ if the spike count of a unit differs from the table.
 - `seanfw/dopamine-dist-wm` on GitHub holds the spine counts and the hierarchy for
   the 40 areas. Its README places "the code in this repository" under GPL-3.0 and
   does not mention the data. The repository has no license file.
+- Permission by email from S. Froudist-Walsh, co-author of the 2025 article
+  (2026-12-22): the spine counts of the 40 areas may be redistributed with
+  attribution. The original measurements are by Elston and colleagues, whose work
+  must also be cited, and some missing values were interpolated from the cortical
+  hierarchy. The authors' code may be reused and adapted for non-commercial purposes
+  with attribution (CC BY-NC). That condition does not fit the BSD-3-Clause license,
+  so no code is copied here. The spine counts are not included in this repository.
 
-Unknown: the license of the core-nets data, whether matrices derived from them may be
-redistributed, and the license of the spine counts per area outside BALSA.
+Unknown: the license of the core-nets data, and whether matrices derived from them may
+be redistributed.
