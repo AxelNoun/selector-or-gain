@@ -1286,6 +1286,59 @@ level is therefore printed beside it, from 10,000 draws in which both groups are
 drawn again with replacement (seed in `scripts/test4_mashour.py`). It was not
 planned, it does not replace the interval set above, and it is the wider of the two.
 
+## 39. Test 7 on ds006623 and ds003171: what is measured (2026-12-30)
+
+Test 7 is a calibration test. Its frozen file names the measure: the dose at which
+the response to a stimulus is lost, the dose at which it returns, and their
+difference. It fixes no rule for the data and says that only the presence of an
+asymmetry is compared, the dose being a conductance in one model and a drive in the
+other. No verdict between A and B is drawn.
+
+Set after the descriptor of the data set had been read (Huang et al., Scientific
+Data 13:127, doi:10.1038/s41597-025-06442-2) and after the files had been listed and
+their layout read: names, numbers of rows and columns, the headers of the two tables,
+and the times of loss and return of the first participant. No concentration had been
+read.
+
+ds006623, 26 volunteers:
+
+- Response: the squeeze of the hand on the instruction to squeeze, which is the
+  response the data set itself uses. Its loss is the first instruction left without a
+  squeeze while propofol rises, and its return the first squeeze after that while
+  propofol washes out. Both times are taken from the table of the authors
+  (`derivatives/LOR_ROR_Timing.csv`), in volumes of the second and third task runs.
+  They are not derived again from the force traces, which would need a threshold on
+  the force that the descriptor does not give.
+- Dose: the effect-site concentration of propofol computed by the infusion software
+  from the Marsh model, one value per volume, read at the volume of the loss in the
+  second run and at the volume of the return in the third. The plasma concentration
+  of the same model is reported beside it. Neither is a measured concentration.
+- Statistic: for each participant the dose at loss minus the dose at return, and
+  across participants the Student interval at 98.75% of its mean (decision 32), with
+  the number of participants in whom it is positive. An asymmetry in the direction
+  the frozen file states is present when the interval lies wholly above zero.
+- Images: none is read. The measure of the frozen file is a dose at a behavioural
+  event, and the tables that give it weigh 9 MB of the 1578 GB of the data set with
+  its derivatives.
+
+Limits known before the values are read. The concentrations come from a
+pharmacokinetic model for the average adult. The rise is a staircase of 0.4 ug/ml
+every five minutes and the fall an unassisted washout, so loss and return are not
+read at equilibrium between plasma and brain, and a model that misjudges that lag
+produces a difference between the two doses without any asymmetry in the brain. The
+protocol also stops the rise one step above the loss, which bounds the dose at loss
+by the size of a step.
+
+ds003171, 17 volunteers: the files hold an anatomical image, a diffusion image and
+functional images of rest and of a story heard at four levels (awake, light sedation,
+deep sedation, recovery). They hold no dose, no response of the participant and no
+event: the tables of events are empty and the list of participants has one column. A
+dose at loss and a dose at return cannot be read there, and the asymmetry of the
+frozen file cannot be measured on it. What the images could show, the response of the
+auditory cortex to the story present, absent and present again across the four
+levels, needs a full preprocessing of unprocessed images, with choices the frozen file
+does not make. It is not done here and is reported as not done.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.
