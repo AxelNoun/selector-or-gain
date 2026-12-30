@@ -1,5 +1,11 @@
 # selector-or-gain
 
+[![CI](https://github.com/AxelNoun/selector-or-gain/actions/workflows/ci.yml/badge.svg)](https://github.com/AxelNoun/selector-or-gain/actions/workflows/ci.yml)
+[![License: BSD 3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
+
+Selector or gain: two functional roles for the brainstem in conscious access,
+written as two models, with predictions frozen before the data were opened.
+
 ## Question
 
 Does the brainstem select which stream of information gains access to
@@ -9,17 +15,44 @@ cortex that selects on its own?
 Two models share the same simulated cortex and differ only in where selection
 takes place:
 
-- Model A places a selector in the mesopontine tegmentum. It is this project's
-  formalisation of the brainstem theory of Devor and Baron (2026).
-- Model B lets the cortex select through ignition, following Dehaene and
-  Changeux (2005) and Klatzmann et al. (2025). The brainstem contributes a
-  single vigilance current. Dehaene and Changeux relate vigilance to ascending
-  systems of the brainstem, basal forebrain and hypothalamus. Klatzmann et al.
-  include a vigilance current without assigning it to any structure, so its
-  attribution to the brainstem alone is a simplification made here.
+| | Model A: selector | Model B: gain |
+| --- | --- | --- |
+| Where selection takes place | a selector in the mesopontine tegmentum reads the cortex and marks one stream | the cortex selects through ignition |
+| What the brainstem contributes | the selection, and a state switch | a single vigilance current |
+| Source | this project's formalisation of the brainstem theory of Devor and Baron (2026) | Dehaene and Changeux (2005), Klatzmann et al. (2025) |
+
+Dehaene and Changeux relate vigilance to ascending systems of the brainstem,
+basal forebrain and hypothalamus. Klatzmann et al. include a vigilance current
+without assigning it to any structure, so its attribution to the brainstem
+alone is a simplification made here.
 
 The project tests a functional role (selector or gain). It makes no claim
 about subjective experience.
+
+## How to read this repository
+
+Each test has a file in [predictions/](predictions/) that states what model A
+and model B predict, the outcome measure, the inclusion rules and the rule that
+returns a verdict. The seven files were committed on 2026-12-29, before any
+data set was opened, and are not edited afterwards. A result is a separate
+`.result.md` file beside its prediction, with the command that produces every
+number in it. Choices the frozen files leave open are dated and justified in
+[docs/decisions.md](docs/decisions.md); those made after a result had been read
+are marked as such. A result that is unfavourable to a model, or inconclusive,
+is reported as it is.
+
+| Path | Content |
+| --- | --- |
+| `src/selector_or_gain/cortex/` | the cortical model shared by A and B |
+| `src/selector_or_gain/brainstem/` | vigilance current of B; selector and switch of A |
+| `src/selector_or_gain/tasks/` | simulated tasks |
+| `src/selector_or_gain/analysis/` | decoding, inclusion rules and verdict rules |
+| `scripts/` | one script per figure or test |
+| `tests/` | unit tests and regression tests |
+| `predictions/` | frozen predictions and their results |
+| `data/` | download scripts and checksums; no data file is tracked |
+| `docs/model.md` | equations, parameters and their sources |
+| `docs/decisions.md` | dated modelling and analysis choices |
 
 ## Status
 
@@ -34,9 +67,8 @@ Model A is implemented in `src/selector_or_gain/brainstem/`: a competitive selec
 that reads the cortex and marks one stream, and a state switch. Its equations and
 parameter sources are in [docs/model.md](docs/model.md).
 
-The predictions of both models for seven tests were frozen on 2026-12-29, before
-any data set was opened ([predictions/](predictions/)). Results so far, each in a
-`.result.md` file beside its prediction:
+Results so far: two confirmatory tests are inconclusive and one is for A, on
+values read from a published figure.
 
 | Test | Data | Result |
 | --- | --- | --- |
@@ -45,6 +77,14 @@ any data set was opened ([predictions/](predictions/)). Results so far, each in 
 | 2, detected against missed trials before movement | Steinmetz et al. 2019 | inconclusive: the positive control is not detected |
 | 3, lesion of the switch and anaesthetic dose | Minert and Devor 2016, Figure 4C | for A, on values read from a figure |
 | 6, response to cortical stimulation, calibration | Claar et al. 2023, DANDI 000458 | the late response is in the data, awake and reduced under isoflurane; neither model reproduces it; no verdict |
+
+## Installation
+
+Python 3.11 or later. Dependencies are pinned in `pyproject.toml`.
+
+```
+python -m pip install -e ".[dev]"
+```
 
 ## Reproducing the figures
 
@@ -91,12 +131,12 @@ interrupted: a row already written to `results/` is not computed again.
 
 ## Not done yet
 
-- Tests 4, 5 and 7.
+- Tests 4 (order of recovery), 5 (pain without ignition) and 7 (transition
+  under propofol): predictions frozen, not run yet.
 
 ## Development
 
 ```
-python -m pip install -e ".[dev]"
 ruff check .
 ruff format --check .
 pytest
@@ -126,6 +166,11 @@ Tests that need the data files are skipped when these files are missing.
   Rapan L, Palomero-Gallagher N, Sergent C, Dehaene S, Wang XJ (2025). A
   dynamic bifurcation mechanism explains cortex-wide neural correlates of
   conscious access. Cell Rep 44(3): 115372. doi:10.1016/j.celrep.2025.115372
+
+## Citing
+
+See [CITATION.cff](CITATION.cff). The data sets and articles used are listed
+above and in [data/README.md](data/README.md); please cite them as well.
 
 ## License
 
