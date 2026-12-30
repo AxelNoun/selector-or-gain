@@ -1143,7 +1143,6 @@ carries no verdict of record.
   Missed trials are too few in this task to repeat the confirmatory outcome: 901
   trials with a stimulus and no choice over 459 sessions.
 
-## 37. Test 6 on DANDI 000458: what is measured, set before any file was opened (2026-12-29)
 Added on 2026-12-30, after the scores of the replication had been read: the arousal
 covariate the frozen file names (`scripts/arousal_ibl.py`), as a secondary analysis
 without a verdict.
@@ -1159,7 +1158,13 @@ without a verdict.
   reported.
 - The diameter is regressed out of the spike counts inside each training fold, and
   the pseudo-sessions are those of the replication, cut to the trials kept.
+- The change brought by the covariate is measured against the score without it on the
+  same trials. A session that loses no trial keeps the score of the replication; the
+  others are scored again on the trials kept. This comparison, and the rule of the
+  test applied to those scores, were added after the scores with the covariate had
+  been read.
 
+## 37. Test 6 on DANDI 000458: what is measured, set before any file was opened (2026-12-29)
 
 Test 6 is a calibration test and its frozen file states the outcome for the models:
 neither gives a late response to a 20 ms pulse, and model A gives none below about

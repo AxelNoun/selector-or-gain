@@ -190,26 +190,28 @@ detected trials have no diameter. Pupil diameter alone, as the area under the
 ROC curve for the side of the stimulus in those sessions: mean 0.490, from
 0.311 to 0.624.
 
-| Region | Sessions / animals | Interval of the score with the covariate | Interval of the change from the score without it |
+| Region | Sessions / animals | Interval of the score with the covariate | Interval of the change from the score without it, same trials |
 | --- | --- | --- | --- |
-| Midbrain reticular nucleus | 79 / 56 | 0.052 to 0.111 | -0.007 to 0.005 |
-| Primary visual cortex | 24 / 18 | -0.009 to 0.116 | -0.019 to 0.008 |
+| Midbrain reticular nucleus | 79 / 56 | 0.052 to 0.111 | -0.003 to 0.005 |
+| Primary visual cortex | 24 / 18 | -0.009 to 0.116 | -0.017 to 0.008 |
 | Pedunculopontine nucleus | 10 / 8 | -0.005 to 0.143 | -0.020 to 0.012 |
 | Laterodorsal tegmental nucleus | 2 / 2 | none, two animals | none, two animals |
 | Cuneiform nucleus | 4 / 4 | -0.155 to 0.225 | -0.024 to 0.046 |
 | Pontine reticular nucleus, rostral | 17 / 10 | 0.025 to 0.132 | -0.013 to 0.017 |
-| Pontine reticular nucleus, caudal | 7 / 6 | 0.002 to 0.216 | -0.007 to 0.023 |
+| Pontine reticular nucleus, caudal | 7 / 6 | 0.002 to 0.216 | -0.003 to 0.021 |
 
-The change is the score with the covariate minus the score above for the same
-session, which was computed on all its detected trials. No interval of the
-change excludes zero. The score of each session is in
+The change is the score with the covariate minus the score without it on the
+same trials. For the 135 scores of sessions that lose no trial, that is the
+score above: same trials, same pseudo-sessions. For the 8 others it is computed
+again on the trials kept (`results/arousal_ibl_same_trials.tsv`). No interval of
+the change excludes zero. The score of each session is in
 `results/arousal_ibl_scores.tsv`.
 
 The rule of the test on the 17 animals left with both regions: reticular nucleus
 0.058 to 0.179, visual cortex -0.014 to 0.119. The interval of the control
 includes zero, so the rule returns "inconclusive" at the three shares. The
-scores without the covariate give the same answer on these sessions (reticular
-nucleus 0.054 to 0.174, visual cortex -0.013 to 0.131): the "for A" reported
+scores without the covariate give the same answer on the same trials (reticular
+nucleus 0.054 to 0.174, visual cortex -0.013 to 0.130): the "for A" reported
 above on 22 animals is lost with the sessions that have no usable diameter, not
 with the covariate.
 

@@ -3,12 +3,14 @@
 Consumes: data/raw/ibl, data/derived/ibl (see data/download_ibl.py),
           data/derived/ibl_pupil (see data/download_ibl_pupil.py) and
           results/test1_ibl_scores.tsv (see scripts/test1_ibl.py)
-Produces: results/arousal_ibl_scores.tsv, one row per region and session, and on
+Produces: results/arousal_ibl_scores.tsv, one row per region and session;
+          results/arousal_ibl_same_trials.tsv, the score without the covariate
+          on the trials kept, for the sessions that lose trials; and on
           standard output the same rows, the Student interval of each region on
           animal means, the interval of the change from the score without the
-          covariate, and what `presence_verdict` returns with the covariate
-          and, on the same sessions, without it. Each row is also written to
-          standard error as it is computed.
+          covariate on the same trials, and what `presence_verdict` returns
+          with the covariate and, on the same trials, without it. Each row is
+          also written to standard error as it is computed.
 Assumption: arousal is read as the mean pupil diameter over the 200 ms before
             the stimulus, as in scripts/arousal_steinmetz.py, and regressed out
             of the spike counts inside each training fold. The detected trials
@@ -17,8 +19,9 @@ Assumption: arousal is read as the mean pupil diameter over the 200 ms before
             analysis without a verdict, coded after the scores of
             scripts/test1_ibl.py were read.
 
-A row already in the file of scores is not computed again; delete the file to
-recompute everything.
+A session that loses no trial has, without the covariate, the score of
+scripts/test1_ibl.py: same trials and same pseudo-sessions. A row already in a
+file of scores is not computed again; delete the files to recompute everything.
 
 Usage: python scripts/arousal_ibl.py [jobs]
 """
@@ -44,6 +47,7 @@ DERIVED = ROOT / "data" / "derived" / "ibl"
 PUPIL = ROOT / "data" / "derived" / "ibl_pupil"
 WITHOUT = ROOT / "results" / "test1_ibl_scores.tsv"
 SCORES = ROOT / "results" / "arousal_ibl_scores.tsv"
+SAME_TRIALS = ROOT / "results" / "arousal_ibl_same_trials.tsv"
 SHARES = (0.25, 0.5, 0.75)
 REGIONS = (ibl.TEGMENTUM, ibl.CONTROL, *ibl.REPORTED)
 HEADER = (
@@ -71,7 +75,14 @@ def enough(side: np.ndarray) -> bool:
     )
 
 
-def score(tables: ibl.Tables, region: str, eid: str, order: int, jobs: int) -> str:
+def score(
+    tables: ibl.Tables,
+    region: str,
+    eid: str,
+    order: int,
+    jobs: int,
+    covariate: bool = True,
+) -> str:
     trials = tables.session_trials(eid)
     kept, pupil = kept_trials(tables, eid)
     side = ibl.right_side(trials)[kept]
@@ -84,6 +95,9 @@ def score(tables: ibl.Tables, region: str, eid: str, order: int, jobs: int) -> s
     # ones, read on the trials kept here.
     rng = np.random.default_rng([SEED, order])
     null, redrawn = ibl.null_sides(kept.size, kept, PERMUTATIONS, rng, OUTER_FOLDS)
+    if not covariate:
+        numbers = corrected_score_against(counts, side, null, n_jobs=jobs)
+        return "\t".join([region, eid] + [f"{v:.4f}" for v in numbers])
     numbers = corrected_score_against(
         np.column_stack([pupil, counts]), side, null, n_jobs=jobs, covariates=1
     )
@@ -131,7 +145,24 @@ def main() -> None:
             print(row, file=sys.stderr, flush=True)
 
     rows = [line.split("\t") for line in SCORES.read_text().splitlines()[1:]]
+    if not SAME_TRIALS.exists():
+        SAME_TRIALS.write_text("region\tsession\tscore\traw\tnull\n")
+    same = {
+        tuple(r[:2]): float(r[2])
+        for r in (x.split("\t") for x in SAME_TRIALS.read_text().splitlines()[1:])
+    }
+    for r in rows:
+        key = (r[0], r[1])
+        if int(r[6]) > 0 and key not in same:
+            row = score(tables, r[0], r[1], order[r[1]], jobs, covariate=False)
+            with SAME_TRIALS.open("a") as stream:
+                stream.write(row + "\n")
+            print(row, file=sys.stderr, flush=True)
+            same[key] = float(row.split("\t")[2])
+    without.update(same)
     print(SCORES.read_text().replace("\t", " | "))
+    print("== without the covariate, on the trials kept, sessions that lose trials ==")
+    print(SAME_TRIALS.read_text().replace("\t", " | "))
     print(f"== left out: {len(left_out)} of {len(without)} rows ==")
     print("\n".join(left_out))
     dropped = sum(int(r[6]) for r in rows if r[0] == ibl.TEGMENTUM)
@@ -152,17 +183,17 @@ def main() -> None:
         change = scores - np.array([without[tuple(r[:2])] for r in mine])
         print(
             f"{region}: score with the covariate: {interval(scores, animals)}; "
-            f"change from the score without it: {interval(change, animals)}"
+            f"change without it, same trials: {interval(change, animals)}"
         )
 
     pair = [r for r in rows if r[0] in (ibl.TEGMENTUM, ibl.CONTROL)]
     animals = np.array([r[2] for r in pair])
     regions = np.array([r[0] for r in pair])
     # The second reading separates what the covariate changes from what the
-    # sessions lost for want of a diameter change.
+    # sessions and trials lost for want of a diameter change.
     readings = {
         "with the covariate": [float(r[SCORE]) for r in pair],
-        "without it, same sessions": [without[tuple(r[:2])] for r in pair],
+        "without it, same trials": [without[tuple(r[:2])] for r in pair],
     }
     for name, values in readings.items():
         print(f"\n== rule of test 1 {name}, not a verdict of record ==")
