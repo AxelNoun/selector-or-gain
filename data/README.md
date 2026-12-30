@@ -207,6 +207,44 @@ without. The series of concentration hold 2270 volumes per task run.
 OpenNeuro ds003171, the second data set named for test 7, is not downloaded: its
 files hold no dose and no response (decision 39 of `docs/decisions.md`).
 
+## CoSpine (OpenNeuro ds005883)
+
+- Source: version 1.1.1 of the data set,
+  [doi:10.18112/openneuro.ds005883.v1.1.1](https://doi.org/10.18112/openneuro.ds005883.v1.1.1).
+- License: CC0, read on the record on 2026-12-30.
+- Size: 36.2 GB, of which 6.8 GB are downloaded.
+
+      python data/download_ds005883.py
+
+  fetches from the public bucket of OpenNeuro the table of participants and, for
+  each of the 39, the table of events of the pain task, the anatomical image and the
+  preprocessed functional image of the brain: 118 files, written to
+  `data/raw/ds005883/` with the tree of the data set. The images of the spinal cord
+  and the unprocessed images are not fetched. It writes `manifest.tsv` there, with
+  the size and SHA-256 of every file, and checks the SHA-256 of that manifest:
+  `bdc457796d068ab92afc49569fe2da9cb6602a2d5be77e8beb5499dfcd51646f`
+
+## Atlases of test 5
+
+      python data/download_test5_atlases.py
+
+fetches 13 files, 74 MB, and checks the SHA-256 of each against the value written
+in the script.
+
+- Harvard Ascending Arousal Network Atlas, version 2.0 (Edlow and Kinney,
+  [doi:10.5061/dryad.zw3r228d2](https://doi.org/10.5061/dryad.zw3r228d2)), CC0, read
+  on the record on 2026-12-30. Dryad serves the files to signed-in accounts only; the
+  script reads the copy of the same deposit that Zenodo serves openly (record
+  8161638), and the checksums it expects are those Dryad publishes. Ten nuclei, as
+  binary masks at 1 mm in MNI152 space, written to `data/raw/aan_atlas/`. In the
+  deposit, the file of the pedunculotegmental nucleus for both sides and the file
+  named for its left side are the same file, which holds both sides.
+- From [TemplateFlow](https://www.templateflow.org), template `MNI152NLin6Asym`,
+  written to `data/raw/templateflow/`: the T1-weighted template at 2 mm, and the
+  Harvard-Oxford cortical atlas thresholded at 25% at 1 mm with its table of labels.
+  Both come from FSL and are under its license, which does not allow commercial
+  use. Nothing of them is redistributed here.
+
 ## Hierarchy and spine counts
 
 - The hierarchy of the 40 areas is also published on BALSA, study
