@@ -63,6 +63,9 @@ The scripts below are not cited by name; they produced other numbers of
 | `test4_recuperation.py` | test 4, order in which areas recover their response | seeds 20261227, 1, 2 |
 | `regle_bootstrap_taux.py` | error rates of the bootstrap form of the rule, rejected in decision 31 | noise `0.5`, `1.0`, `2.0` |
 
+`test3_numerisation_fig4c.py` needs Pillow, which the package does not otherwise
+use: `pip install -e ".[preparation]"`.
+
 `_common.py` holds what several scripts of tests 2 to 7 share, and
 `verdict_bootstrap.py` is the rejected bootstrap form of the decision rule, kept
 so that `regle_bootstrap_taux.py` still runs.

@@ -24,6 +24,10 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.6",
 ]
+# Only scripts/preparation/test3_numerisation_fig4c.py reads an image.
+preparation = [
+    "pillow==13.0.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

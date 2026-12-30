@@ -12,8 +12,7 @@ Assumption: the vertical axis is linear from 0 to 70 mg/kg, with a tick every
             image is a blurred bitmap.
 
 Usage: python scripts/preparation/test3_numerisation_fig4c.py <image>
-       Needs Pillow (13.0.0 when the reading was made), which is not a
-       dependency of the package.
+       Needs Pillow, installed by `pip install -e ".[preparation]"`.
 """
 
 import sys
