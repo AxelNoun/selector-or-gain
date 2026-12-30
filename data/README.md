@@ -102,6 +102,64 @@ Content, checked on the files: 39 sessions from 10 mice, 10,050 trials. The 9,53
 trials the article counts are those flagged in `trials.included`, which removes the
 trials the authors call disengaged.
 
+## IBL Brain-Wide Map
+
+- Source: the public bucket of the release, described at
+  <https://registry.opendata.aws/ibl-brain-wide-map> and read without an account;
+  the data of International Brain Laboratory 2025
+  ([doi:10.1038/s41586-025-09235-0](https://doi.org/10.1038/s41586-025-09235-0)).
+- License: CC-BY 4.0, read on that page on 2026-12-29.
+- Tables, 81.1 MB, kept in `data/raw/ibl/`, with their SHA-256:
+  - units of the aggregate `2023_Q4_IBL_et_al_BWM_2` (`clusters.pqt`):
+    `8528f54be74e96da93b416cdadf84e3f27e77ec005730708c8d5d7eb6c2ba588`
+  - trials of the same aggregate (`trials.pqt`):
+    `fc2046db616d30a0388f1ad35fdef696781b230cb3e8f17416433241418802ae`
+  - cache of the `Brainwidemap` tag (`cache.zip`):
+    `0af393432784fedeb9ea4191c8ffe373a8bfeed4f1ea3efe7b53156ba4b5e0d0`
+
+      python data/download_ibl.py
+
+  downloads the tables and then, for the 134 probes the rules of test 1 keep, the
+  spike times and spike clusters (19.42 GB in all, each file checked against the
+  MD5 of the cache). It writes the spike counts of 115 sessions to
+  `data/derived/ibl/` and deletes the spike files of a probe once its counts are
+  written, unless `--keep` is given. SHA-256 of the list of files read,
+  `data/derived/ibl/manifest.tsv`:
+  `319cc0b1feb4ea97b11ee10c31f148904319b840f9895f3f31f333c1e40fdd70`
+
+      python data/download_ibl_pupil.py
+
+  downloads the pupil diameter of the left camera and the times of its frames
+  (0.76 GB, kept) for the 108 of these sessions that have them, and writes the
+  diameter before each stimulus to `data/derived/ibl_pupil/`. SHA-256 of its
+  `manifest.tsv`:
+  `e8c85e52421be8e4dbb9c27c322e9116fbefab1d217110db3a17e67761ed56ad`
+
+Content, checked on the tables: 459 sessions from 139 mice, 295,920 trials. The
+column `cluster_id` of the table of units does not follow the order of the spike
+files on some probes; units are matched by their identifier, and the script stops
+if the spike count of a unit differs from the table.
+
+## DANDI 000458
+
+- Source: version 0.230317.0039 of the dandiset,
+  [doi:10.48324/dandi.000458/0.230317.0039](https://doi.org/10.48324/dandi.000458/0.230317.0039),
+  the data of Claar et al. 2023
+  ([doi:10.7554/eLife.84630](https://doi.org/10.7554/eLife.84630)).
+- License: CC-BY-4.0, read in the metadata of that version on 2026-12-29.
+- Size: 24 files, 361.5 GB. No file is downloaded whole.
+
+      python data/download_dandi_000458.py
+
+  opens each file over HTTP and fetches only the blocks that hold the table of
+  trials, the table of electrodes and the EEG from -2 to 2 s around each electrical
+  pulse: 11.89 GB in all. It writes one file per session to
+  `data/derived/dandi_000458/`. The size of each asset is checked; the published
+  checksum of a file cannot be, since the file is not read whole.
+  `data/derived/dandi_000458/manifest.tsv` lists the bytes fetched from each file
+  and the SHA-256 of what was written; in the run reported here its own SHA-256 is
+  `113507b8ac88765c9c97b42bd7606f616769ea05f4393ce2dc8a769667310206`
+
 ## Hierarchy and spine counts
 
 - The hierarchy of the 40 areas is also published on BALSA, study

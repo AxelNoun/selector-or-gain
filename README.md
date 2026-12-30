@@ -41,8 +41,10 @@ any data set was opened ([predictions/](predictions/)). Results so far, each in 
 | Test | Data | Result |
 | --- | --- | --- |
 | 1, side of the stimulus in the brainstem on missed trials | Steinmetz et al. 2019 | inconclusive: 2 animals, 3 required |
+| 1, replication on detected trials, not confirmatory | IBL Brain-Wide Map | side of the stimulus read from the midbrain reticular nucleus in 62 animals; no verdict |
 | 2, detected against missed trials before movement | Steinmetz et al. 2019 | inconclusive: the positive control is not detected |
 | 3, lesion of the switch and anaesthetic dose | Minert and Devor 2016, Figure 4C | for A, on values read from a figure |
+| 6, response to cortical stimulation, calibration | Claar et al. 2023, DANDI 000458 | the late response is in the data, awake and reduced under isoflurane; neither model reproduces it; no verdict |
 
 ## Reproducing the figures
 
@@ -72,10 +74,24 @@ The download is 8.86 GB (16.5 GB unpacked). The argument is the number of
 processes; with 11, tests 1 and 2 took about one hour each. The scores do not
 depend on it. Test 3 needs no data file.
 
+```
+python data/download_ibl.py
+python scripts/ibl_inclusion.py
+python scripts/test1_ibl.py 8
+python data/download_ibl_pupil.py
+python scripts/arousal_ibl.py 8
+python data/download_dandi_000458.py
+python scripts/test6_claar.py
+```
+
+The IBL download reads 19.5 GB and keeps 81 MB of tables and the spike counts;
+the pupil files add 0.76 GB. The DANDI script reads 11.89 GB over HTTP and keeps
+0.3 GB. `test1_ibl.py` and `arousal_ibl.py` take several hours and can be
+interrupted: a row already written to `results/` is not computed again.
+
 ## Not done yet
 
-- Replication of test 1 on the IBL Brain-Wide Map.
-- Tests 4 to 7.
+- Tests 4, 5 and 7.
 
 ## Development
 
@@ -95,6 +111,11 @@ Tests that need the data files are skipped when these files are missing.
   3(5): e141.
 - Devor M, Baron M (2026). Brainstem theory of consciousness. The
   Neuroscientist. doi:10.1177/10738584261470362
+- Claar LD, Rembado I, Kuyat JR, Russo S, Marks LC, Olsen SR, Koch C (2023).
+  Cortico-thalamo-cortical interactions modulate electrically evoked EEG
+  responses in mice. eLife 12: RP84630. doi:10.7554/eLife.84630
+- International Brain Laboratory (2025). A brain-wide map of neural activity
+  during complex behaviour. Nature 645: 177-191. doi:10.1038/s41586-025-09235-0
 - Minert A, Devor M (2016). Brainstem node for loss of consciousness due to
   GABA(A) receptor-active anesthetics. Exp Neurol 275(Pt 1): 38-45.
   doi:10.1016/j.expneurol.2015.10.001
