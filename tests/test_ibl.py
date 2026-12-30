@@ -91,6 +91,15 @@ def test_window_counts_counts_the_spikes_of_each_cluster_after_each_onset():
     assert counts.tolist() == [[1, 2], [2, 0], [0, 0]]
 
 
+def test_pupil_before_averages_the_valid_frames_of_the_window():
+    times = np.array([0.7, 0.85, 0.9, 0.95, 1.0, 4.9])
+    diameter = np.array([9.0, 2.0, np.nan, 4.0, 50.0, np.nan])
+    pupil, frames = ibl.pupil_before(times, diameter, np.array([1.0, 5.0, np.nan]))
+    assert pupil[0] == pytest.approx(3.0)
+    assert np.isnan(pupil[1:]).all()
+    assert frames.tolist() == [2, 0, 0]
+
+
 def test_score_against_pseudo_labels_is_near_zero_without_signal_and_high_with_it(
     monkeypatch,
 ):

@@ -127,6 +127,7 @@ def corrected_score_against(
     *,
     seed: int = SEED,
     n_jobs: int = 1,
+    covariates: int = 0,
 ) -> tuple[float, float, float]:
     """The score of `corrected_score` against label vectors drawn elsewhere.
 
@@ -141,7 +142,7 @@ def corrected_score_against(
     labels = [y] * RUNS + list(null_labels)
     seeds = [*range(seed, seed + RUNS), *range(seed, seed + len(null_labels))]
     scores = Parallel(n_jobs=n_jobs)(
-        delayed(nested_accuracy)(x, label, s)
+        delayed(nested_accuracy)(x, label, s, covariates)
         for label, s in zip(labels, seeds, strict=True)
     )
     raw, null = np.mean(scores[:RUNS]), np.mean(scores[RUNS:])

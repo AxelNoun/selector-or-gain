@@ -36,6 +36,8 @@ EARLIEST_MOVEMENT = 0.125
 #: Same floors as the replication on Steinmetz et al. (decision 35).
 MIN_DETECTED = 12
 MIN_DETECTED_PER_SIDE = 5
+#: Arousal covariate: the window of the secondary analysis on Steinmetz et al.
+PUPIL_WINDOW = (-0.2, 0.0)
 
 #: Generative process of the task (IBL et al. 2021, eLife 10:e63711, Methods):
 #: 90 trials at 0.5, then blocks at 0.2 or 0.8 whose lengths follow an
@@ -214,3 +216,28 @@ def window_counts(
         stop = np.searchsorted(times, onsets[timed] + window[1], side="left")
         counts[timed, column] = stop - start
     return counts
+
+
+def pupil_before(
+    frame_times: np.ndarray,
+    diameter: np.ndarray,
+    onsets: np.ndarray,
+    window: tuple[float, float] = PUPIL_WINDOW,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Mean pupil diameter in the window before each onset, and its frames.
+
+    `frame_times` is sorted. Frames without a diameter are left out; a trial
+    with no valid frame in the window, or without onset time, gets NaN.
+    """
+    valid = ~np.isnan(diameter)
+    times, values = frame_times[valid], diameter[valid]
+    total = np.concatenate([[0.0], np.cumsum(values)])
+    pupil = np.full(onsets.size, np.nan)
+    frames = np.zeros(onsets.size, dtype=np.int32)
+    timed = ~np.isnan(onsets)
+    start = np.searchsorted(times, onsets[timed] + window[0], side="left")
+    stop = np.searchsorted(times, onsets[timed] + window[1], side="left")
+    frames[timed] = stop - start
+    with np.errstate(invalid="ignore"):
+        pupil[timed] = (total[stop] - total[start]) / (stop - start)
+    return pupil, frames
