@@ -24,6 +24,10 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.6",
 ]
+# Only the figure scripts draw: scripts/figure_*.py.
+figures = [
+    "matplotlib==3.11.2",
+]
 # Only test 5 reads brain images: scripts/test5_cospine.py.
 imaging = [
     "dipy==1.12.1",
