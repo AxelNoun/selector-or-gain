@@ -5,6 +5,7 @@ Prediction file: `test-5-pain-without-ignition.md`, frozen by commit 360b2c8.
 Commands: `python data/download_ds005883.py`,
 `python data/download_test5_atlases.py`, then
 `python scripts/test5_cospine.py` (extra `imaging` of `pyproject.toml`).
+A second alignment: `python scripts/test5_cospine_ants.py`.
 Data: CoSpine, doi:10.18112/openneuro.ds005883.v1.1.1, CC0. Of 36.2 GB,
 7.1 GB are read: the events, the anatomical image and the preprocessed
 functional image of the brain of each of the 39 participants.
@@ -75,6 +76,34 @@ was looked at on the mean functional image, on three planes, and lies in the
 midbrain tegmentum in each of the 39; the signal of the mask is identical to
 that of the first run in each.
 
+## A second alignment
+
+Added on 2026-12-31, after the result above was known, to see whether it
+depends on the alignment: `python scripts/test5_cospine_ants.py` carries the
+mask of the frozen file and the two cortical regions with ANTs instead of
+DIPY, and computes the same statistic. It runs in an environment of its own,
+described in the header of the script.
+
+| Alignment | Brainstem mask beyond the cortex | Interval | Cortex beyond the brainstem mask | Interval |
+| --- | --- | --- | --- | --- |
+| DIPY, of record | +0.002 | -0.0215 to +0.0255 | +0.018 | -0.026 to +0.062 |
+| ANTs | -0.006 | -0.013 to +0.002 | +0.021 | -0.026 to +0.068 |
+
+The reading is the same: no share on either side whose interval lies above
+zero. The activity of the trials read with the two alignments correlates,
+within participants, at 0.98 on average for the middle frontal gyrus, 0.96
+for the insular cortex and 0.86 for the brainstem mask, where it falls to
+0.41 in one participant. The signal of a mask of some seventy voxels depends
+on where the alignment puts it; that of the cortical regions hardly does.
+
+ANTs gives the same numbers twice only with its seed set and on one thread,
+which the script does; the files of two such runs are identical for the 39
+participants. In four earlier runs without these settings, which cannot be
+repeated, the brainstem interval lay just below zero, its lower bound between
+-0.0114 and -0.0087 and its upper bound between -0.0026 and -0.0002: adding
+the brainstem to the cortex made the prediction slightly worse. In no run is
+there a positive share.
+
 ## The nuclei one by one
 
 As the frozen file asks. The share of each nucleus beyond the cortex, and of
@@ -128,5 +157,6 @@ are in the output of the script and lead to the same reading.
 - The cortical side of the comparison rests on two regions chosen after the
   freeze and before the data, and one of them, the middle frontal gyrus, does
   not respond to the stimulus here.
-- The alignment was checked by eye and by one correlation in every
-  participant; no second method of alignment was run.
+- The alignment was checked by eye in every participant and against a
+  second method. The two agree closely in the cortex and less in the
+  brainstem, which is one more reason to read the brainstem side with care.

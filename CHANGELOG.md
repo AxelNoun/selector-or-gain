@@ -21,4 +21,5 @@
 - Test 7 on the behavioural files of OpenNeuro ds006623.
 - Test 5 on the brain images of CoSpine (OpenNeuro ds005883), exploratory; optional
   dependencies `imaging` (DIPY, NiBabel).
+- Check of test 5 with a second alignment, by ANTs.
 - Python 3.12 is required: the pinned scikit-learn does not support 3.11.

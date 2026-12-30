@@ -160,6 +160,8 @@ python scripts/test5_cospine.py
 The downloads are 7.1 GB and 74 MB. The script aligns the atlases to each of the 39
 participants, about half an hour with four processes, and keeps 1 MB in
 `data/derived/`; a participant already done is not aligned again.
+`scripts/test5_cospine_ants.py` repeats the test with a second alignment, by ANTs, in
+an environment of its own that its header describes (about 8 minutes).
 
 ## Not done yet
 
