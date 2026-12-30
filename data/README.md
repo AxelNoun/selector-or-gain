@@ -182,6 +182,31 @@ without a legend, a baseline and seven sessions from 0 to 3 h, six tests, no mis
 cell. Accuracy is in the table of Figure 2 and speed in that of Figure 3, both
 standardised by the authors.
 
+## OpenNeuro ds006623
+
+- Source: version 1.0.0 of the data set,
+  [doi:10.18112/openneuro.ds006623.v1.0.0](https://doi.org/10.18112/openneuro.ds006623.v1.0.0),
+  described by Huang et al. 2026
+  ([doi:10.1038/s41597-025-06442-2](https://doi.org/10.1038/s41597-025-06442-2)).
+- License: CC0, read on the record on 2026-12-30.
+- Size: 34.1 GB of images, 1578 GB with the derivatives. No image is downloaded.
+
+      python data/download_ds006623.py
+
+  fetches from the public bucket of OpenNeuro the two tables of the participants and
+  of the times of loss and return of responsiveness, and the text files of propofol
+  concentration, squeeze force and stimulus timing: 1759 files, 8.9 MB, written to
+  `data/raw/ds006623/` with the tree of the data set. It writes `manifest.tsv` there,
+  with the size and SHA-256 of every file, and checks the SHA-256 of that manifest:
+  `ab26f48badeef7fab88f045a014aed5b8725dc6c7fdf1690dc445edd54f6cf91`
+
+Content, checked on the files: 26 participants, each with a volume of loss of the
+response in the second task run; 20 with a volume of return in the third and 6
+without. The series of concentration hold 2270 volumes per task run.
+
+OpenNeuro ds003171, the second data set named for test 7, is not downloaded: its
+files hold no dose and no response (decision 39 of `docs/decisions.md`).
+
 ## Hierarchy and spine counts
 
 - The hierarchy of the 40 areas is also published on BALSA, study
