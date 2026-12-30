@@ -76,6 +76,7 @@ values read from a published figure.
 | 1, replication on detected trials, not confirmatory | IBL Brain-Wide Map | side of the stimulus read from the midbrain reticular nucleus in 62 animals; no verdict |
 | 2, detected against missed trials before movement | Steinmetz et al. 2019 | inconclusive: the positive control is not detected |
 | 3, lesion of the switch and anaesthetic dose | Minert and Devor 2016, Figure 4C | for A, on values read from a figure |
+| 4, order of recovery after anaesthesia, no verdict by design | Mashour et al. 2021 | executive function does not return after the simple functions, which both models allow |
 | 6, response to cortical stimulation, calibration | Claar et al. 2023, DANDI 000458 | the late response is in the data, awake and reduced under isoflurane; neither model reproduces it; no verdict |
 
 ## Installation
@@ -132,10 +133,17 @@ the pupil files add 0.76 GB. The DANDI script reads 11.89 GB over HTTP and keeps
 0.3 GB. `test1_ibl.py` and `arousal_ibl.py` take several hours and can be
 interrupted: a row already written to `results/` is not computed again.
 
+```
+python data/download_mashour_2021.py
+python scripts/test4_mashour.py
+```
+
+The download is 34 kB and the script takes a few seconds.
+
 ## Not done yet
 
-- Tests 4 (order of recovery), 5 (pain without ignition) and 7 (transition
-  under propofol): predictions frozen, not run yet.
+- Tests 5 (pain without ignition) and 7 (transition under propofol):
+  predictions frozen, not run yet.
 
 ## Development
 
@@ -159,6 +167,11 @@ Tests that need the data files are skipped when these files are missing.
   responses in mice. eLife 12: RP84630. doi:10.7554/eLife.84630
 - International Brain Laboratory (2025). A brain-wide map of neural activity
   during complex behaviour. Nature 645: 177-191. doi:10.1038/s41586-025-09235-0
+- Mashour GA, Palanca BJA, Basner M, Li D, Wang W, Blain-Moraes S, Lin N,
+  Maier K, Muench M, Tarnal V, Vanini G, Ochroch EA, Hogg R, Schwartz M,
+  Maybrier H, Hardie R, Janke E, Golmirzaie G, Picton P, McKinstry-Wu AR,
+  Avidan MS, Kelz MB (2021). Recovery of consciousness and cognition after
+  general anesthesia in humans. eLife 10: e59525. doi:10.7554/eLife.59525
 - Minert A, Devor M (2016). Brainstem node for loss of consciousness due to
   GABA(A) receptor-active anesthetics. Exp Neurol 275(Pt 1): 38-45.
   doi:10.1016/j.expneurol.2015.10.001

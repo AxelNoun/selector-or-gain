@@ -17,4 +17,5 @@
 - Replication of test 1 on the IBL Brain-Wide Map, with pupil diameter as a
   covariate; test 6 on DANDI 000458.
 - Comparison of detection rates under the settings of the authors' code.
+- Test 4 on the source data of Mashour et al. (2021).
 - Python 3.12 is required: the pinned scikit-learn does not support 3.11.
