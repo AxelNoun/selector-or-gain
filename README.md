@@ -77,6 +77,7 @@ values read from a published figure.
 | 2, detected against missed trials before movement | Steinmetz et al. 2019 | inconclusive: the positive control is not detected |
 | 3, lesion of the switch and anaesthetic dose | Minert and Devor 2016, Figure 4C | for A, on values read from a figure |
 | 4, order of recovery after anaesthesia, no verdict by design | Mashour et al. 2021 | executive function does not return after the simple functions, which both models allow |
+| 7, transition under propofol, calibration | Huang et al. 2026, OpenNeuro ds006623 | the response returns at a lower modelled dose than the one at which it was lost, in 20 of 20 participants; neither model of record has both the loss and the asymmetry; no verdict |
 | 6, response to cortical stimulation, calibration | Claar et al. 2023, DANDI 000458 | the late response is in the data, awake and reduced under isoflurane; neither model reproduces it; no verdict |
 
 ## Installation
@@ -140,10 +141,19 @@ python scripts/test4_mashour.py
 
 The download is 34 kB and the script takes a few seconds.
 
+```
+python data/download_ds006623.py
+python scripts/test7_huang.py
+```
+
+The download is 8.9 MB in 1759 small files and takes about ten minutes; no image
+is fetched.
+
 ## Not done yet
 
-- Tests 5 (pain without ignition) and 7 (transition under propofol):
-  predictions frozen, not run yet.
+- Test 5 (pain without ignition): prediction frozen, not run yet.
+- Test 7 on OpenNeuro ds003171, the second data set its frozen file names: the
+  files hold no dose and no response, and the images are not analysed.
 
 ## Development
 
@@ -165,6 +175,10 @@ Tests that need the data files are skipped when these files are missing.
 - Claar LD, Rembado I, Kuyat JR, Russo S, Marks LC, Olsen SR, Koch C (2023).
   Cortico-thalamo-cortical interactions modulate electrically evoked EEG
   responses in mice. eLife 12: RP84630. doi:10.7554/eLife.84630
+- Huang Z, Tarnal V, Fotiadis P, Vlisides PE, Janke EL, Puglia M, McKinney AM,
+  Jang H, Dai R, Picton P, Mashour GA, Hudetz AG (2026). An open fMRI resource
+  for studying human brain function and covert consciousness under anesthesia.
+  Sci Data 13: 127. doi:10.1038/s41597-025-06442-2
 - International Brain Laboratory (2025). A brain-wide map of neural activity
   during complex behaviour. Nature 645: 177-191. doi:10.1038/s41586-025-09235-0
 - Mashour GA, Palanca BJA, Basner M, Li D, Wang W, Blain-Moraes S, Lin N,
