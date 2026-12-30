@@ -275,7 +275,7 @@ It is fixed at 1 here, which lies inside the published range d_in in [0, 3] of
 Mysore and Knudsen (2012) but is not a value read from their work, their own
 coefficients being fitted within those bounds.
 
-**Consequence for the parameter count, left for the author to settle.** Counting
+**Consequence for the parameter count, left open at this point.** Counting
 `lambda` as free puts model A at four free parameters, beta, h_tag, r and
 lambda, against two for model B, rather than the three against two the
 preparation report projected. The honest way out is the one that report already
@@ -472,8 +472,8 @@ trials (20261227 and 1 to 4):
 
 A second stream of equal strength removes
 almost all of it: 0.016 of trials ignite at 130 pA on both streams (decision 22).
-No contrast-to-current map is chosen here. It needs an offset and a gain, and it
-is the author's decision how to fit them.
+No contrast-to-current map is chosen here. It needs an offset and a gain, and how
+to fit them is settled in decision 26.
 
 One tension is recorded now rather than after the data: mice turn the wrong way
 on 20.0% of trials with competing stimuli of similar contrast, the cortex alone
@@ -482,7 +482,7 @@ on none.
 
 ## 26. An affine contrast-to-current map, fitted on Steinmetz (2026-12-27)
 
-Chosen by the author: contrast c on a side gives base + gain x c on that stream,
+The map chosen: contrast c on a side gives base + gain x c on that stream,
 fitted on the misses published by Steinmetz et al. 2019 and on nothing else.
 Three assumptions are made to do it. The 10.1% of misses on a single
 high-contrast stimulus are disengagement, which the model does not have. High
@@ -529,7 +529,7 @@ it is a lead and not a prediction.
 
 ## 27. Test 1 takes the single-stimulus form (2026-12-27)
 
-Chosen by the author after decision 26 showed that the two-stream form does not
+Chosen after decision 26 showed that the two-stream form does not
 separate the models on the published tasks. The choice follows simulations and
 precedes any data. In closed loop, over three seeds of 100 trials, the selector
 of model A carries the side of a single stimulus on 1.00 of trials, detected or
@@ -580,7 +580,7 @@ superior colliculus (997), and no pontine region.
 
 Decision 28 left a choice: let the anaesthetic of model A act on the cortex as
 well, or keep the model and report that it fails the two calibration tests. The
-author asked for the most defensible course. It is this.
+most defensible course is taken. It is this.
 
 Model A is not changed. It was specified before these simulations, and editing
 it after seeing it fail would turn a prediction into a fit. Its failure on tests
@@ -891,7 +891,7 @@ calls absent an effect three quarters the size of the one in visual cortex,
 which model B does not predict. One half is the smallest of the three whose
 error rate holds. It stays the share of record; the verdicts at 0.25 and 0.75
 are reported beside it, with the note that the first is not error-controlled.
-The author asked for the point to be settled and did not choose another value.
+No other value was chosen.
 
 **The animals of test 1 are enough for a verdict to be possible.** Extended Data
 Table 1 of Steinmetz et al. (2019) gives the number of mice per region, out of
@@ -982,8 +982,8 @@ figures, which are left unread until that commit.
 
 **What this does not settle.** The number of animals the rules of test 1 keep is
 unknown until the data are opened, and may be below three. The values of
-Minert and Devor are still to be read, and task 3 of this step, the extraction
-of the target values of the switch from their figures, stays open with them.
+Minert and Devor are still to be read, and the extraction of the target values
+of the switch from their figures stays open with them.
 
 Sources added: Edlow BL, Olchanyi M, Freeman HJ, et al. Sci Transl Med
 2024;16(745):eadj4303. doi:10.1126/scitranslmed.adj4303. Welch BL. Biometrika
@@ -1223,7 +1223,7 @@ sessions in which the response is not expected. The choice of sessions is replac
 
 ## The noise trap, and the guard now in place
 
-A measurement made earlier in the same session was wrong and had to be redone.
+An earlier measurement was wrong and had to be redone.
 `Cortex.rest` builds its state for a single trial. Passing it a current already
 repeated over trials broadcast the rates into the per-trial shape while the noise kept
 the shape of one trial, so every trial then evolved identically: sixty trials were one
