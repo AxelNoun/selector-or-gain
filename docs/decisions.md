@@ -1429,6 +1429,16 @@ and its images looked at, and before the signal of any region had been read:
   image carried onto the template and the template, and the size of the rigid
   correction between functional and anatomical image.
 
+Added the same day, after the signal of the regions had been written for 38
+participants and before any of it had been read or any statistic computed. The
+preprocessed functional image of sub-37 has lost its position in the scanner: its
+header holds a placeholder matrix, marked as such, where the 38 others hold the
+matrix of the scanner. In those 38 the preprocessed image is the unprocessed one
+without its lowest slices, and its matrix is that of the unprocessed image moved up
+by the number of slices dropped, with no difference at all. The same rule gives the
+matrix of sub-37 from the header of its unprocessed image, which is downloaded for
+this. No file of the data set is changed.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.

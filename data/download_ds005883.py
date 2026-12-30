@@ -4,8 +4,9 @@ Consumes: version 1.1.1 of the data set, doi:10.18112/openneuro.ds005883.v1.1.1
           (CC0 on the record, read on 2026-12-30), from the public bucket of
           OpenNeuro. Of 36.2 GB, the table of participants and, for each of
           them, the table of events, the anatomical image and the preprocessed
-          functional image of the brain are fetched: 118 files, 6.8 GB. The
-          images of the spinal cord and the unprocessed images are not.
+          functional image of the brain are fetched, with the unprocessed
+          functional image of one participant: 119 files, 7.1 GB. The other
+          unprocessed images and those of the spinal cord are not.
 Produces: data/raw/ds005883/ with the same tree as the data set, and
           manifest.tsv there: path, bytes and SHA-256 of every file. Nothing
           is tracked.
@@ -31,8 +32,11 @@ WANTED = re.compile(
     r"|sub-\d+/func/sub-\d+_task-pain_events\.tsv$"
     r"|derivatives/preprocessed/sub-\d+/func/sub-\d+_task-pain_acq-brain_"
     r"space-native_desc-preproc_bold\.nii\.gz$"
+    # The preprocessed image of this participant has lost its position in the
+    # scanner; it is read from the header of the unprocessed image.
+    r"|sub-37/func/sub-37_task-pain_bold\.nii\.gz$"
 )
-MANIFEST_SHA256 = "bdc457796d068ab92afc49569fe2da9cb6602a2d5be77e8beb5499dfcd51646f"
+MANIFEST_SHA256 = "b90263d7efe1215923e4c577943f2a48d98df04457aa64b30b7e04a4de749baa"
 TARGET = Path(__file__).resolve().parent / "raw" / DATASET
 CHUNK = 1 << 22
 

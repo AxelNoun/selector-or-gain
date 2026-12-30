@@ -212,17 +212,18 @@ files hold no dose and no response (decision 39 of `docs/decisions.md`).
 - Source: version 1.1.1 of the data set,
   [doi:10.18112/openneuro.ds005883.v1.1.1](https://doi.org/10.18112/openneuro.ds005883.v1.1.1).
 - License: CC0, read on the record on 2026-12-30.
-- Size: 36.2 GB, of which 6.8 GB are downloaded.
+- Size: 36.2 GB, of which 7.1 GB are downloaded.
 
       python data/download_ds005883.py
 
   fetches from the public bucket of OpenNeuro the table of participants and, for
   each of the 39, the table of events of the pain task, the anatomical image and the
-  preprocessed functional image of the brain: 118 files, written to
+  preprocessed functional image of the brain: 119 files, written to
   `data/raw/ds005883/` with the tree of the data set. The images of the spinal cord
-  and the unprocessed images are not fetched. It writes `manifest.tsv` there, with
+  and the unprocessed images are not fetched, but for the unprocessed functional
+  image of sub-37, whose preprocessed image has lost its position in the scanner. It writes `manifest.tsv` there, with
   the size and SHA-256 of every file, and checks the SHA-256 of that manifest:
-  `bdc457796d068ab92afc49569fe2da9cb6602a2d5be77e8beb5499dfcd51646f`
+  `b90263d7efe1215923e4c577943f2a48d98df04457aa64b30b7e04a4de749baa`
 
 ## Atlases of test 5
 
