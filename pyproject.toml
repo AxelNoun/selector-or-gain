@@ -24,6 +24,11 @@ dev = [
     "pytest==9.2.0",
     "ruff==0.17.6",
 ]
+# Only test 5 reads brain images: scripts/test5_cospine.py.
+imaging = [
+    "dipy==1.12.1",
+    "nibabel==5.5.0",
+]
 # Only scripts/preparation/test3_numerisation_fig4c.py reads an image.
 preparation = [
     "pillow==13.0.0",
