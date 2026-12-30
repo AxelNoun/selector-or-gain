@@ -118,3 +118,31 @@ def corrected_score(
     )
     raw, null = np.mean(scores[:RUNS]), np.mean(scores[RUNS:])
     return float(raw - null), float(raw), float(null)
+
+
+def corrected_score_against(
+    x: np.ndarray,
+    y: np.ndarray,
+    null_labels: np.ndarray,
+    *,
+    seed: int = SEED,
+    n_jobs: int = 1,
+) -> tuple[float, float, float]:
+    """The score of `corrected_score` against label vectors drawn elsewhere.
+
+    For a task whose generative process is published, the null is the score of
+    the same decoder on the labels of pseudo-sessions, one row of `null_labels`
+    each, and not a permutation of the labels of the session.
+    """
+    y = np.asarray(y).astype(int)
+    null_labels = np.asarray(null_labels).astype(int)
+    if null_labels.ndim != 2 or null_labels.shape[1] != y.size:
+        raise ValueError("one row of labels per null draw, one column per trial")
+    labels = [y] * RUNS + list(null_labels)
+    seeds = [*range(seed, seed + RUNS), *range(seed, seed + len(null_labels))]
+    scores = Parallel(n_jobs=n_jobs)(
+        delayed(nested_accuracy)(x, label, s)
+        for label, s in zip(labels, seeds, strict=True)
+    )
+    raw, null = np.mean(scores[:RUNS]), np.mean(scores[RUNS:])
+    return float(raw - null), float(raw), float(null)
