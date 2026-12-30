@@ -1339,6 +1339,14 @@ auditory cortex to the story present, absent and present again across the four
 levels, needs a full preprocessing of unprocessed images, with choices the frozen file
 does not make. It is not done here and is reported as not done.
 
+Added the same day, after the concentrations had been read. Six participants have no
+time of return in the table of the authors: the interval of record is taken on the
+twenty who have one, and a second reading gives the six the concentration at the last
+volume of the run, above which the return did not happen, as a lower bound of their
+difference. The series at the volume of the loss is above the target the authors list
+for the loss in most participants, so the difference is also computed with that
+listed target as the dose at loss. Neither reading was planned.
+
 ## The noise trap, and the guard now in place
 
 An earlier measurement was wrong and had to be redone.
