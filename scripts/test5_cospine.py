@@ -75,9 +75,10 @@ def position(name: str, bold) -> np.ndarray:
 def extract(name: str) -> str:
     """Write the signal of every region for one participant."""
     import nibabel as nib
+    from dipy.utils.logging import logger as steps
 
     # DIPY reports every step of the alignment on standard output.
-    logging.getLogger("dipy").setLevel(logging.WARNING)
+    steps.setLevel(logging.WARNING)
     target = DERIVED / f"{name}.npz"
     if target.exists():
         return f"{name} already done"
