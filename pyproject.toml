@@ -28,6 +28,11 @@ dev = [
 figures = [
     "matplotlib==3.11.2",
 ]
+# Only scripts/video_gate.py animates: the drawing is that of neurovisnn (MIT), which
+# has no release yet and is pinned to a commit.
+video = [
+    "neurovisnn[video] @ git+https://github.com/AxelNoun/neurovisnn@38be263a427be710450d68871bf993c02424f7f8",
+]
 # Only test 5 reads brain images: scripts/test5_cospine.py.
 imaging = [
     "dipy==1.12.1",
