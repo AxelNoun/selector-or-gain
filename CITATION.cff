@@ -11,3 +11,9 @@ authors:
     alias: AxelNoun
 version: 0.1.0.dev0
 license: BSD-3-Clause
+repository-code: "https://github.com/AxelNoun/selector-or-gain"
+keywords:
+  - brainstem
+  - conscious access
+  - computational model
+  - predictions frozen before data
