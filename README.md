@@ -53,6 +53,7 @@ is reported as it is.
 | `data/` | download scripts and checksums; no data file is tracked |
 | `docs/model.md` | equations, parameters and their sources |
 | `docs/decisions.md` | dated modelling and analysis choices |
+| `paper/` | draft of the manuscript, and every number in it with its source |
 
 ## Status
 
@@ -104,6 +105,25 @@ writes the detection curve to `results/` (1 to 2 minutes with four processes).
 regenerates the comparison with the settings of the authors' code quoted there
 (about 3 minutes with six processes); its header gives the command that builds
 the connectivity variant.
+
+The other figures of the manuscript are drawn from the output of the tests. Each
+script below reads files of `results/` that its header names with the command
+that writes them: a test is run with its output kept, for example
+`python scripts/test4_mashour.py > results/test4_mashour.txt`.
+
+```
+python -m pip install -e ".[figures]"
+python scripts/figure_predictions.py
+python scripts/figure_tests_1_2.py
+python scripts/figure_test_3.py
+python scripts/figure_tests_4_7.py
+python scripts/figure_test_5.py
+python scripts/figure_test_6.py
+```
+
+Each writes a PDF and a PNG to `results/`. `figure_predictions.py` is a simulation
+and needs the connectivity matrices only (about 20 seconds); the others take a few
+seconds.
 
 ## Reproducing the tests
 
@@ -167,6 +187,9 @@ an environment of its own that its header describes (about 8 minutes).
 
 - Test 7 on OpenNeuro ds003171, the second data set its frozen file names: the
   files hold no dose and no response, and the images are not analysed.
+- The manuscript in `paper/` is a draft in Markdown: its sections on tools and
+  acknowledgements are not written and no PDF is built from it.
+- Animated views of the two models and an interactive page.
 
 ## Development
 
