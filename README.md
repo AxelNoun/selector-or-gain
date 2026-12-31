@@ -125,6 +125,17 @@ Each writes a PDF and a PNG to `results/`. `figure_predictions.py` is a simulati
 and needs the connectivity matrices only (about 20 seconds); the others take a few
 seconds.
 
+```
+python -m pip install -e ".[video]"
+python scripts/video_gate.py
+```
+
+writes to `results/` a video of 44 seconds and a page with a timeline that opens in
+a browser without anything installed: two competing streams under each model, on one
+clock and one scale (simulation; about 15 minutes, most of it spent drawing the 1320
+frames). The diagram is drawn by [neurovisnn](https://github.com/AxelNoun/neurovisnn)
+in the notation of Senk et al. (2022).
+
 ## Reproducing the tests
 
 ```
@@ -189,7 +200,8 @@ an environment of its own that its header describes (about 8 minutes).
   files hold no dose and no response, and the images are not analysed.
 - The manuscript in `paper/` is a draft in Markdown: its sections on tools and
   acknowledgements are not written and no PDF is built from it.
-- Animated views of the two models and an interactive page.
+- An anatomical view of the two models and a view of lesions and anaesthetic dose
+  with a slider. The page of `scripts/video_gate.py` is generated, not published.
 
 ## Development
 
@@ -227,6 +239,10 @@ Tests that need the data files are skipped when these files are missing.
 - Minert A, Devor M (2016). Brainstem node for loss of consciousness due to
   GABA(A) receptor-active anesthetics. Exp Neurol 275(Pt 1): 38-45.
   doi:10.1016/j.expneurol.2015.10.001
+- Senk J, Kriener B, Djurfeldt M, Voges N, Jiang HJ, Schüttler L, Gramelsberger G,
+  Diesmann M, Plesser HE, van Albada SJ (2022). Connectivity concepts in neuronal
+  network modeling. PLoS Comput Biol 18(9): e1010086.
+  doi:10.1371/journal.pcbi.1010086
 - Steinmetz NA, Zatka-Haas P, Carandini M, Harris KD (2019). Distributed coding
   of choice, action, and engagement across the mouse brain. Nature 576: 266-273.
   doi:10.1038/s41586-019-1787-x
