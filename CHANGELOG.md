@@ -24,6 +24,7 @@
 - Check of test 5 with a second alignment, by ANTs.
 - Figures of the predictions and of the seven tests, one script each; optional
   dependency `figures` (Matplotlib).
+- Page of lesion extent and dose under each model, with two sliders.
 - Video and page of two competing streams under each model, drawn by neurovisnn;
   optional dependency `video`.
 - Draft of the manuscript in `paper/`, with the source of every number in it.
