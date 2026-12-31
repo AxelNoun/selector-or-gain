@@ -136,6 +136,16 @@ clock and one scale (simulation; about 15 minutes, most of it spent drawing the 
 frames). The diagram is drawn by [neurovisnn](https://github.com/AxelNoun/neurovisnn)
 in the notation of Senk et al. (2022).
 
+```
+python scripts/preparation/lesion_b.py > results/preparation/lesion_b.txt
+python scripts/page_lesions.py
+```
+
+writes `results/page_lesions.html`, a page with two sliders, the extent of the
+lesion and the dose: the dose at which each model loses its response, as in the
+simulation panel of the figure of test 3. The two doses are not the same quantity;
+each is relative to the intact brainstem of its own model.
+
 ## Reproducing the tests
 
 ```
@@ -200,8 +210,8 @@ an environment of its own that its header describes (about 8 minutes).
   files hold no dose and no response, and the images are not analysed.
 - The manuscript in `paper/` is a draft in Markdown: its sections on tools and
   acknowledgements are not written and no PDF is built from it.
-- An anatomical view of the two models and a view of lesions and anaesthetic dose
-  with a slider. The page of `scripts/video_gate.py` is generated, not published.
+- An anatomical view of the two models. The pages of `scripts/video_gate.py` and
+  `scripts/page_lesions.py` are generated, not published.
 
 ## Development
 
