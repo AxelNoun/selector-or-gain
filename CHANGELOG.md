@@ -22,4 +22,7 @@
 - Test 5 on the brain images of CoSpine (OpenNeuro ds005883), exploratory; optional
   dependencies `imaging` (DIPY, NiBabel).
 - Check of test 5 with a second alignment, by ANTs.
+- Figures of the predictions and of the seven tests, one script each; optional
+  dependency `figures` (Matplotlib).
+- Draft of the manuscript in `paper/`, with the source of every number in it.
 - Python 3.12 is required: the pinned scikit-learn does not support 3.11.
